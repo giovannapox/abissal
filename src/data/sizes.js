@@ -1,0 +1,50 @@
+// Maior dimensão típica de adultos grandes (comprimento; envergadura nas raias e aves; altura nos pinguins).
+export const SIZES = {
+  'pinguim-imperador': 1.2,
+  'pinguim-de-magalhaes': 0.76,
+  'pinguim-papua': 0.9,
+  'pinguim-de-adelia': 0.7,
+  'baleia-jubarte': 16,
+  'baleia-azul': 30,
+  cachalote: 18,
+  'baleia-franca-austral': 17,
+  beluga: 5.5,
+  'baleia-minke': 10,
+  'golfinho-nariz-de-garrafa': 4,
+  'golfinho-rotador': 2,
+  toninha: 1.7,
+  orca: 9,
+  'tubarao-branco': 6,
+  'tubarao-baleia': 18,
+  'tubarao-tigre': 5.5,
+  'tubarao-martelo': 4,
+  'tartaruga-verde': 1.2,
+  'tartaruga-de-pente': 1,
+  'tartaruga-de-couro': 2.2,
+  'polvo-comum': 1,
+  'polvo-de-aneis-azuis': 0.12,
+  'lula-gigante': 12,
+  'lobo-marinho': 2.5,
+  'elefante-marinho': 6,
+  'lontra-marinha': 1.5,
+  'trinta-reis-artico': 0.85,
+  'papagaio-do-mar': 0.3,
+  'lula-vampira': 0.3,
+  'peixe-diabo': 0.18,
+  'enguia-pelicano': 1,
+  'polvo-dumbo': 0.3,
+  'peixe-tripe': 0.4,
+  'porco-do-mar': 0.15,
+  'anfipode-gigante': 0.34,
+  'raia-manta': 7,
+  'raia-chita': 3,
+}
+
+// Referências do nosso mundo: largura (w) e altura (h) em metros.
+export const REFS = [
+  { id: 'pessoa', name: 'Pessoa', w: 0.5, h: 1.75, size: 1.75 },
+  { id: 'onibus', name: 'Ônibus', w: 12, h: 3.2, size: 12 },
+  { id: 'aviao', name: 'Avião comercial', w: 39.5, h: 12.5, size: 39.5 },
+]
+
+export const formatSize = (m) => (m < 1 ? `${Math.round(m * 100)} cm` : `${m.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} m`)

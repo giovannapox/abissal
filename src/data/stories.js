@@ -1,0 +1,241 @@
+// Naufrágios e mistérios do mar. Cada história abre num painel com números, linha do tempo e curiosidades.
+import { titanic } from './descent'
+
+export const wrecks = [
+  { id: 'titanic', art: 'titanic', place: 'Atlântico Norte', depth: 3800, year: '1912', ...titanic },
+  {
+    id: 'endurance',
+    art: 'endurance',
+    title: 'Endurance',
+    subtitle: 'O navio que o gelo engoliu',
+    place: 'Mar de Weddell, Antártida',
+    depth: 3008,
+    year: '1915',
+    stats: [
+      { label: 'Afundou em', value: 1915, plain: true },
+      { label: 'Profundidade', value: 3008, unit: 'm', prefix: '~' },
+      { label: 'Sobreviventes', value: 28, unit: 'de 28' },
+      { label: 'Encontrado em', value: 2022, plain: true },
+    ],
+    timeline: [
+      { when: 'Ago 1914', title: 'A partida', text: 'A expedição de Ernest Shackleton parte para tentar atravessar a Antártida a pé.' },
+      { when: 'Jan 1915', title: 'Presos no gelo', text: 'O navio fica aprisionado no gelo do Mar de Weddell e passa meses à deriva.' },
+      { when: 'Nov 1915', title: 'Esmagado', text: 'A pressão do gelo esmaga o casco e o Endurance afunda.' },
+      { when: '1916', title: 'O resgate', text: 'Depois de uma jornada épica em botes, todos os 28 homens são resgatados.' },
+      { when: 'Mar 2022', title: 'Reencontrado', text: 'Uma expedição encontra o navio a cerca de 3.000 m, impressionantemente conservado.' },
+    ],
+    facts: [
+      { title: 'Nome ainda legível', text: 'As letras ENDURANCE continuam visíveis na popa, mais de cem anos depois.' },
+      { title: 'Sem vermes de madeira', text: 'As águas geladas da Antártida não têm os moluscos que devoram madeira — por isso o casco se conservou.' },
+      { title: 'Ninguém ficou para trás', text: 'Mesmo perdendo o navio, todos os tripulantes sobreviveram.' },
+      { title: 'Viagem de bote', text: 'Shackleton cruzou cerca de 1.300 km de mar gelado num bote aberto para buscar ajuda.' },
+    ],
+  },
+  {
+    id: 'bismarck',
+    art: 'bismarck',
+    title: 'Bismarck',
+    subtitle: 'O encouraçado no fundo do Atlântico',
+    place: 'Atlântico Norte',
+    depth: 4700,
+    year: '1941',
+    stats: [
+      { label: 'Afundou em', value: 1941, plain: true },
+      { label: 'Profundidade', value: 4700, unit: 'm', prefix: '~' },
+      { label: 'Sobreviventes', value: 114, unit: '', prefix: '~' },
+      { label: 'Encontrado em', value: 1989, plain: true },
+    ],
+    timeline: [
+      { when: '24 mai 1941', title: 'Batalha', text: 'O encouraçado alemão afunda o britânico HMS Hood no Estreito da Dinamarca.' },
+      { when: '27 mai 1941', title: 'Afundado', text: 'Perseguido pela marinha britânica, é atingido e afunda no Atlântico Norte.' },
+      { when: '1989', title: 'Encontrado', text: 'Robert Ballard, o mesmo que achou o Titanic, localiza os destroços.' },
+    ],
+    facts: [
+      { title: 'Escorregou montanha abaixo', text: 'Ao chegar ao fundo, pousou na encosta de um vulcão submarino extinto e deslizou encosta abaixo.' },
+      { title: 'Torres soltas', text: 'As quatro torres dos canhões principais se soltaram quando o navio virou.' },
+      { title: 'Mais de 2 mil vidas', text: 'Pouco mais de cem tripulantes sobreviveram ao naufrágio.' },
+    ],
+  },
+  {
+    id: 'san-jose',
+    art: 'galleon',
+    title: 'Galeão San José',
+    subtitle: 'O “santo graal” dos naufrágios',
+    place: 'Costa de Cartagena, Colômbia',
+    depth: 600,
+    year: '1708',
+    stats: [
+      { label: 'Afundou em', value: 1708, plain: true },
+      { label: 'Profundidade', value: 600, unit: 'm', prefix: '~' },
+      { label: 'Pessoas a bordo', value: 600, unit: '', prefix: '~' },
+      { label: 'Anunciado em', value: 2015, plain: true },
+    ],
+    timeline: [
+      { when: 'Jun 1708', title: 'Batalha', text: 'Carregado de riquezas das colônias, o galeão espanhol explode durante um ataque britânico.' },
+      { when: '2015', title: 'Descoberta', text: 'A Colômbia anuncia ter encontrado os destroços perto de Cartagena.' },
+      { when: 'Hoje', title: 'Disputa', text: 'Países e empresas disputam na Justiça quem tem direito ao tesouro.' },
+    ],
+    facts: [
+      { title: 'Bilhões no fundo', text: 'Estimativas falam em bilhões de dólares em ouro, prata e esmeraldas.' },
+      { title: 'Identificado pelos canhões', text: 'Canhões de bronze decorados com golfinhos ajudaram a confirmar a identidade do navio.' },
+      { title: 'Poucos sobreviventes', text: 'Das centenas de pessoas a bordo, só um punhado se salvou.' },
+    ],
+  },
+  {
+    id: 'anticitera',
+    art: 'antikythera',
+    title: 'Mecanismo de Anticítera',
+    subtitle: 'O computador de 2 mil anos',
+    place: 'Ilha de Anticítera, Grécia',
+    depth: 50,
+    year: '~60 a.C.',
+    stats: [
+      { label: 'Naufrágio', value: '~60 a.C.', plain: true },
+      { label: 'Profundidade', value: 50, unit: 'm', prefix: '~' },
+      { label: 'Engrenagens', value: 30, unit: '', prefix: '~' },
+      { label: 'Encontrado em', value: 1901, plain: true },
+    ],
+    timeline: [
+      { when: '~60 a.C.', title: 'Naufrágio', text: 'Um navio romano carregado de tesouros gregos afunda perto da ilha de Anticítera.' },
+      { when: '1901', title: 'Mergulhadores de esponja', text: 'Pescadores de esponjas encontram estátuas — e um bloco de bronze corroído.' },
+      { when: 'Séc. XX–XXI', title: 'Raio X', text: 'Tomografias revelam engrenagens e inscrições escondidas dentro do bloco.' },
+    ],
+    facts: [
+      { title: 'Calculadora do céu', text: 'As engrenagens previam eclipses e a posição do Sol e da Lua.' },
+      { title: 'À frente do tempo', text: 'É considerado o computador analógico mais antigo conhecido.' },
+      { title: 'Ainda incompleto', text: 'Faltam peças, e cientistas ainda debatem exatamente como ele funcionava.' },
+    ],
+  },
+  {
+    id: 'principe-de-asturias',
+    art: 'liner',
+    title: 'Príncipe de Astúrias',
+    subtitle: 'O “Titanic brasileiro”',
+    place: 'Ilhabela, São Paulo',
+    depth: 40,
+    year: '1916',
+    brasil: true,
+    stats: [
+      { label: 'Afundou em', value: 1916, plain: true },
+      { label: 'Profundidade', value: 40, unit: 'm', prefix: '~' },
+      { label: 'Vítimas oficiais', value: 445, unit: '', prefix: '~' },
+      { label: 'Tempo para afundar', value: 5, unit: 'min', prefix: '~' },
+    ],
+    timeline: [
+      { when: 'Fev 1916', title: 'A viagem', text: 'O transatlântico espanhol sai da Espanha rumo a Santos e Buenos Aires.' },
+      { when: '5 mar 1916', title: 'As pedras', text: 'Em meio a temporal e pouca visibilidade, bate nas rochas da Ponta da Pirabura, em Ilhabela.' },
+      { when: 'Minutos depois', title: 'O naufrágio', text: 'O casco se rompe e o navio afunda em poucos minutos.' },
+    ],
+    facts: [
+      { title: 'O pior do Brasil', text: 'É lembrado como um dos piores naufrágios da história do litoral brasileiro.' },
+      { title: 'Lendas de tesouro', text: 'Boatos de ouro e estátuas de bronze a bordo alimentam histórias até hoje.' },
+      { title: 'Ponto de mergulho', text: 'Os destroços são visitados por mergulhadores experientes, com cuidado com as correntes.' },
+    ],
+  },
+]
+
+export const mysteries = [
+  {
+    id: 'bloop',
+    art: 'bloop',
+    title: 'O Bloop',
+    subtitle: 'O som mais misterioso do oceano',
+    place: 'Pacífico Sul',
+    tag: 'Mistério resolvido',
+    stats: [
+      { label: 'Gravado em', value: 1997, plain: true },
+      { label: 'Ouvido a', value: 5000, unit: 'km', prefix: '+ de' },
+      { label: 'Explicado em', value: 2012, plain: true },
+    ],
+    facts: [
+      { title: 'Um som gigante', text: 'Hidrofones da NOAA captaram um som grave e fortíssimo, ouvido por sensores separados por milhares de quilômetros.' },
+      { title: 'Monstro marinho?', text: 'Por anos, muita gente imaginou um animal maior que a baleia-azul.' },
+      { title: 'A resposta', text: 'Cientistas concluíram que era um “gelomoto”: icebergs se partindo perto da Antártida.' },
+    ],
+  },
+  {
+    id: 'bermudas',
+    art: 'bermuda',
+    title: 'Triângulo das Bermudas',
+    subtitle: 'Lenda ou estatística?',
+    place: 'Atlântico Norte, entre Miami, Bermudas e Porto Rico',
+    tag: 'Mito',
+    stats: [
+      { label: 'Voo 19 desapareceu em', value: 1945, plain: true },
+      { label: 'Área aproximada', value: 1.3, unit: 'mi de km²', prefix: '~', decimals: 1 },
+    ],
+    facts: [
+      { title: 'A fama', text: 'Sumiços de navios e aviões, como os cinco bombardeiros do Voo 19, criaram a lenda.' },
+      { title: 'Rota movimentada', text: 'É uma das áreas de mar mais navegadas do mundo — mais tráfego, mais acidentes.' },
+      { title: 'Sem mistério', text: 'Investigações não encontraram mais desaparecimentos ali do que em outras regiões movimentadas.' },
+    ],
+  },
+  {
+    id: 'megalodon',
+    art: 'megalodon',
+    title: 'Megalodon',
+    subtitle: 'O tubarão gigante ainda existe?',
+    place: 'Oceanos do passado',
+    tag: 'Extinto',
+    stats: [
+      { label: 'Extinto há', value: 3.6, unit: 'mi de anos', prefix: '~', decimals: 1 },
+      { label: 'Comprimento', value: 18, unit: 'm', prefix: 'até ~' },
+      { label: 'Dente', value: 18, unit: 'cm', prefix: 'até' },
+    ],
+    facts: [
+      { title: 'Dentes do tamanho da mão', text: 'Os fósseis mais comuns são os dentes, alguns maiores que uma mão aberta.' },
+      { title: 'Comedor de baleias', text: 'Marcas de mordida em ossos fossilizados mostram que caçava baleias.' },
+      { title: 'Não, não existe mais', text: 'Não há nenhuma evidência de que tenha sobrevivido; dentes “recentes” são fósseis.' },
+    ],
+  },
+  {
+    id: 'mar-de-leite',
+    art: 'milky',
+    title: 'Mar de leite',
+    subtitle: 'Quando o oceano brilha até o horizonte',
+    place: 'Oceano Índico e Sudeste Asiático',
+    tag: 'Fenômeno real',
+    stats: [
+      { label: 'Área de um evento', value: 100000, unit: 'km²', prefix: '+ de' },
+      { label: 'Confirmado por satélite em', value: 2005, plain: true },
+    ],
+    facts: [
+      { title: 'Relato de marinheiros', text: 'Por séculos, marinheiros descreveram mares que brilhavam a noite toda, como neve.' },
+      { title: 'Visto do espaço', text: 'Satélites confirmaram áreas brilhantes maiores que muitos países.' },
+      { title: 'Bactérias de luz', text: 'A principal suspeita são trilhões de bactérias bioluminescentes brilhando ao mesmo tempo.' },
+    ],
+  },
+  {
+    id: 'ondas-monstro',
+    art: 'rogue',
+    title: 'Ondas monstruosas',
+    subtitle: 'Paredes de água que surgem do nada',
+    place: 'Mar do Norte e outros oceanos',
+    tag: 'Fenômeno real',
+    stats: [
+      { label: 'Onda de Draupner', value: 25.6, unit: 'm', decimals: 1 },
+      { label: 'Medida em', value: 1995, plain: true },
+    ],
+    facts: [
+      { title: 'Lenda de marinheiro', text: 'Por muito tempo, ondas gigantes isoladas eram tratadas como exagero.' },
+      { title: 'A prova', text: 'Em 1995, sensores de uma plataforma no Mar do Norte mediram uma onda de mais de 25 m.' },
+      { title: 'Mais comuns do que parecia', text: 'Hoje se sabe que ondas assim surgem com alguma frequência no oceano aberto.' },
+    ],
+  },
+  {
+    id: 'piscinas-de-salmoura',
+    art: 'brine',
+    title: 'Lagos no fundo do mar',
+    subtitle: 'Piscinas de salmoura',
+    place: 'Golfo do México e Mar Vermelho',
+    tag: 'Fenômeno real',
+    stats: [{ label: 'Profundidade', value: 1000, unit: 'm', prefix: '~' }],
+    facts: [
+      { title: 'Um lago dentro do mar', text: 'Água muito mais salgada e densa forma lagos com “margem” e até ondinhas no fundo do oceano.' },
+      { title: 'Jacuzzi do desespero', text: 'Um deles ganhou esse apelido: animais que entram por engano podem morrer na água tóxica.' },
+      { title: 'Pistas sobre outros mundos', text: 'Micróbios que vivem ali ajudam a imaginar vida em ambientes extremos fora da Terra.' },
+    ],
+  },
+]
+
+export const findStory = (id) => [...wrecks, ...mysteries].find((s) => s.id === id)
