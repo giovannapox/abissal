@@ -7,6 +7,7 @@ import RefArt from './RefArt'
 
 const MAX_ITEMS = 8
 const GAP = 18
+const MAX_H = 360
 const DEFAULT = ['pessoa', 'baleia-azul', 'tubarao-baleia', 'orca', 'golfinho-nariz-de-garrafa', 'pinguim-imperador']
 
 const bySpecies = Object.fromEntries(species.map((s) => [s.id, s]))
@@ -22,7 +23,7 @@ function itemOf(id) {
 
 // Um tamanho "redondo" para a barra de escala, com cerca de 120 px.
 function niceStep(scale) {
-  const steps = [0.1, 0.25, 0.5, 1, 2, 5, 10, 20]
+  const steps = [0.01, 0.02, 0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 20]
   return steps.find((st) => st * scale >= 90) || 20
 }
 
@@ -43,7 +44,9 @@ export default function SizeCompare() {
 
   const items = selected.map(itemOf)
   const totalW = items.reduce((n, it) => n + it.w, 0)
-  const scale = Math.max(0, stageW - GAP * (items.length + 1)) / Math.max(totalW, 0.01)
+  // Preenche a largura, mas sem deixar o item mais alto passar de MAX_H (ex.: só a pessoa no palco).
+  const maxH = Math.max(...items.map((it) => it.h), 0.01)
+  const scale = Math.min(Math.max(0, stageW - GAP * (items.length + 1)) / Math.max(totalW, 0.01), MAX_H / maxH)
   const tallest = Math.max(...items.map((it) => it.h * scale), 40)
   const step = niceStep(scale)
 

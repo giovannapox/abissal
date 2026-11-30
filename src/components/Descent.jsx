@@ -6,6 +6,7 @@ import { Creature } from './creatures'
 import Titanic from './Titanic'
 import StoryModal from './StoryModal'
 import { findStory } from '../data/stories'
+import { useAmbientDepth } from '../audio/ambient'
 
 // Escala da descida: pixels por metro. 10.935 m viram ~8.200 px de rolagem.
 const SCALE = 0.75
@@ -145,6 +146,7 @@ export default function Descent({ zones, navigate }) {
   const [titanicOpen, setTitanicOpen] = useState(false)
   const closeTitanic = useCallback(() => setTitanicOpen(false), [])
   useMotionValueEvent(depthMV, 'change', (v) => setDepth(Math.min(BOTTOM, Math.max(0, Math.round(v)))))
+  useAmbientDepth(depth, inView)
 
   const zone = zones.find((z) => depth >= z.from && depth < z.to) || zones[zones.length - 1]
   const living = species.filter((s) => s.depth >= zone.from && s.depth < zone.to)

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { MotionConfig } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
+import { Creature } from './components/creatures'
 import OceanBackground from './components/OceanBackground'
 import Nav from './components/Nav'
 import DiveCurtain from './components/DiveCurtain'
@@ -8,13 +9,19 @@ import Explore from './screens/Explore'
 import AnimalDetail from './screens/AnimalDetail'
 import Group from './screens/Group'
 import Topic from './screens/Topic'
+import Aquarium from './screens/Aquarium'
+import Dive from './screens/Dive'
 import { findTopic } from './data/topics'
 import { depthPct, findGroup, findSpecies } from './data/animals'
+import { decodeCollection, discover } from './data/collection'
+import { rarityOf } from './data/rarity'
+import { setAmbientDepth } from './audio/ambient'
 
-// Rotas: "home" | "explorar" | "grupo/<id>" | "animal/<id da espécie>" | "tema/<id>"
+// Rotas: "home" | "explorar" | "mergulho" | "aquario" | "aquario/<código>" | "grupo/<id>" | "animal/<id da espécie>" | "tema/<id>"
 function parseHash() {
   const h = window.location.hash.replace(/^#\/?/, '')
-  if (h === 'explorar') return 'explorar'
+  if (h === 'explorar' || h === 'aquario' || h === 'mergulho') return h
+  if (h.startsWith('aquario/') && decodeCollection(h.slice(8))) return h
   if (h.startsWith('grupo/') && findGroup(h.slice(6))) return h
   if (h.startsWith('tema/') && findTopic(h.slice(5))) return h
   if (h.startsWith('animal/') && findSpecies(h.slice(7))) return h
@@ -24,6 +31,8 @@ function parseHash() {
 function describe(screen) {
   if (screen === 'home') return { label: 'Superfície', depth: 0, darkness: 0, accent: '#5fd4ff' }
   if (screen === 'explorar') return { label: 'Recife das espécies', depth: 40, darkness: 0.25, accent: '#5fd4ff' }
+  if (screen === 'mergulho') return { label: 'Mergulho', depth: 0, darkness: 0, accent: '#5fd4ff' }
+  if (screen.startsWith('aquario')) return { label: 'Aquário', depth: 10, darkness: 0.15, accent: '#ffd36b' }
   if (screen.startsWith('tema/')) {
     const t = findTopic(screen.slice(5))
     return { label: `${t.name} ${t.epithet}`, depth: t.depth, darkness: 0.2, accent: t.accent }
@@ -75,7 +84,22 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPop)
   }, [navigate])
 
+  // Visitar uma espécie a coloca no aquário (com um aviso na primeira vez).
+  const [found, setFound] = useState(null)
+  useEffect(() => {
+    if (!screen.startsWith('animal/')) return
+    const id = screen.slice(7)
+    if (discover(id)) setFound(findSpecies(id))
+  }, [screen])
+  useEffect(() => {
+    if (!found) return
+    const t = setTimeout(() => setFound(null), 4000)
+    return () => clearTimeout(t)
+  }, [found])
+
   const info = describe(screen)
+  useEffect(() => setAmbientDepth(info.depth), [info.depth])
+
   const target = curtain ? describe(curtain.to) : info
   const origin = curtain ? describe(curtain.from) : info
   const verb = target.depth < origin.depth ? 'Subindo para' : target.depth > origin.depth ? 'Descendo para' : 'Nadando até'
@@ -83,6 +107,8 @@ export default function App() {
   let content
   if (screen === 'home') content = <Home navigate={navigate} />
   else if (screen === 'explorar') content = <Explore navigate={navigate} />
+  else if (screen === 'mergulho') content = <Dive navigate={navigate} />
+  else if (screen.startsWith('aquario')) content = <Aquarium code={screen.slice(8) || null} navigate={navigate} />
   else if (screen.startsWith('tema/')) content = <Topic topic={findTopic(screen.slice(5))} navigate={navigate} />
   else if (screen.startsWith('grupo/')) content = <Group group={findGroup(screen.slice(6))} navigate={navigate} />
   else content = <AnimalDetail animal={findSpecies(screen.slice(7))} navigate={navigate} />
@@ -94,6 +120,31 @@ export default function App() {
       <div key={screen} className="screen-root">
         {content}
       </div>
+      <AnimatePresence>
+        {found && (
+          <motion.button
+            key={found.id}
+            className="aq-toast"
+            style={{ '--accent': found.accent }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
+            onClick={() => navigate('aquario')}
+          >
+            <span className="aq-toast-art">
+              <Creature art={found.art} />
+            </span>
+            <span>
+              <b className="aq-toast-tier" style={{ '--tier': rarityOf(found.id).color }}>
+                ✦ {rarityOf(found.id).label}
+              </b>
+              <strong>{found.fullName}</strong> entrou no seu aquário · figurinha nova no álbum
+            </span>
+            <em>Ver →</em>
+          </motion.button>
+        )}
+      </AnimatePresence>
       <DiveCurtain
         curtain={curtain}
         verb={verb}

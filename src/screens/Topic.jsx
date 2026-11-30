@@ -11,6 +11,7 @@ import Descent from '../components/Descent'
 import SizeCompare from '../components/SizeCompare'
 import Stories from '../components/Stories'
 import BrazilOcean from '../components/BrazilOcean'
+import LiveNumbers from '../components/LiveNumbers'
 
 const EASE = [0.2, 0.8, 0.2, 1]
 
@@ -40,7 +41,7 @@ function OceanFacts({ topic }) {
   return (
     <section className="detail-section">
       <motion.div {...reveal}>
-        <p className="eyebrow">Capítulo II · Você sabia?</p>
+        <p className="eyebrow">Capítulo III · Você sabia?</p>
         <h3 className="section-title">
           Curiosidades <em>do mar</em>
         </h3>
@@ -298,6 +299,7 @@ export default function Topic({ topic, navigate }) {
         )}
       </section>
 
+      {topic.id === 'oceano' && <LiveNumbers />}
       {topic.id === 'oceano' && <OceanFacts topic={topic} />}
       {topic.id === 'zonas' && <Descent zones={topic.zones} navigate={navigate} />}
       {topic.id === 'ameacas' && <Threats topic={topic} navigate={navigate} />}

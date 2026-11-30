@@ -4,6 +4,33 @@ import { groups } from '../data/animals'
 import { Creature } from './creatures'
 import TopicArt from './TopicArt'
 import { topics } from '../data/topics'
+import { useCollection } from '../data/collection'
+import { useAmbient } from '../audio/ambient'
+
+function AmbientToggle() {
+  const [on, toggle] = useAmbient()
+  return (
+    <button
+      className={`nav-sound ${on ? 'is-on' : ''}`}
+      onClick={toggle}
+      aria-pressed={on}
+      aria-label={on ? 'Desligar som ambiente' : 'Ligar som ambiente'}
+      title={on ? 'Desligar som ambiente' : 'Ligar som ambiente'}
+    >
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+        {on ? (
+          <>
+            <path className="nav-sound-wave" d="M16 9.5c1.3 1.4 1.3 3.6 0 5" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+            <path className="nav-sound-wave" d="M18.6 7c2.6 2.8 2.6 7.2 0 10" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+          </>
+        ) : (
+          <path d="M17 9l4 6M21 9l-4 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        )}
+      </svg>
+    </button>
+  )
+}
 
 function DepthReadout({ value }) {
   const mv = useMotionValue(0)
@@ -92,6 +119,7 @@ function Dropdown({ label, active, items, screen }) {
 }
 
 export default function Nav({ screen, navigate, depth }) {
+  const found = useCollection()
   const groupItems = groups.map((g) => ({
     key: g.id,
     accent: g.accent,
@@ -125,6 +153,7 @@ export default function Nav({ screen, navigate, depth }) {
         {[
           { to: 'home', label: 'Início' },
           { to: 'explorar', label: 'Explorar' },
+          { to: 'mergulho', label: 'Mergulhar' },
         ].map((l) => (
           <button key={l.to} className={`nav-link ${screen === l.to ? 'is-active' : ''}`} onClick={() => navigate(l.to)}>
             {screen === l.to && <Pill />}
@@ -138,11 +167,20 @@ export default function Nav({ screen, navigate, depth }) {
           items={groupItems}
         />
         <Dropdown label="Oceano" screen={screen} active={screen.startsWith('tema/')} items={topicItems} />
+        <button className={`nav-link ${screen.startsWith('aquario') ? 'is-active' : ''}`} onClick={() => navigate('aquario')}>
+          {screen.startsWith('aquario') && <Pill />}
+          <span className="nav-link-label">
+            Aquário <span className="nav-count">{found.length}</span>
+          </span>
+        </button>
       </nav>
 
-      <div className="nav-depth">
-        <span className="eyebrow">Profundidade</span>
-        <DepthReadout value={depth} />
+      <div className="nav-right">
+        <AmbientToggle />
+        <div className="nav-depth">
+          <span className="eyebrow">Profundidade</span>
+          <DepthReadout value={depth} />
+        </div>
       </div>
     </motion.header>
   )

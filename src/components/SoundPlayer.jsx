@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { sounds, silentReason } from '../data/sounds'
 import { asset } from '../utils/asset'
+import { duckAmbient } from '../audio/ambient'
 
 const BARS = 32
 
@@ -13,6 +14,13 @@ export default function SoundPlayer({ species }) {
   const raf = useRef(0)
   const [playing, setPlaying] = useState(false)
   const [progress, setProgress] = useState(0)
+
+  // Enquanto o som real toca, o ambiente baixa para não atrapalhar.
+  useEffect(() => {
+    if (!playing) return
+    duckAmbient(true)
+    return () => duckAmbient(false)
+  }, [playing])
 
   // Encerra o áudio ao trocar de tela.
   useEffect(

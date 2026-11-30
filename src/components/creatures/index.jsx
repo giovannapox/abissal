@@ -12,6 +12,8 @@ import Otter from './Otter'
 import Seal from './Seal'
 import Tern from './Tern'
 import Deep from './Deep'
+import Fish from './Fish'
+import Echinoderm from './Echinoderm'
 
 const KINDS = {
   penguin: Penguin,
@@ -28,6 +30,8 @@ const KINDS = {
   seal: Seal,
   tern: Tern,
   deep: Deep,
+  fish: Fish,
+  echino: Echinoderm,
 }
 
 /** Desenha a espécie a partir do seu `art`: [tipo, variante]. */

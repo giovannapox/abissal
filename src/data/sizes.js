@@ -38,6 +38,15 @@ export const SIZES = {
   'anfipode-gigante': 0.34,
   'raia-manta': 7,
   'raia-chita': 3,
+  'peixe-palhaco': 0.11,
+  'cavalo-marinho': 0.18,
+  'baiacu-de-espinho': 0.3,
+  mero: 2.5,
+  'atum-azul': 3,
+  'peixe-lua': 3.3,
+  'estrela-almofada': 0.5,
+  'ourico-preto': 0.15,
+  'pepino-do-mar': 0.3,
 }
 
 // Referências do nosso mundo: largura (w) e altura (h) em metros.
