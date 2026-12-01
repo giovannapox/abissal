@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useTransform } from 'framer-motion'
 import { bodies } from '../data/bodies'
 import { formatKm } from '../utils/format'
 import Planet from './Planet'
+import Probe from './Probe'
 import { travel } from '../../../core/router'
 import OdisseiaMark from '../../../core/components/OdisseiaMark'
 
@@ -28,6 +29,9 @@ const groupOf = (b) => (b.dwarf || b.id === 'plutao' ? 'Planetas anões' : b.par
 export const TOPICS = [
   { to: 'rotacao', title: 'Rotação e eixo', sub: 'Como cada planeta gira', art: 'urano' },
   { to: 'anoes', title: 'Planetas anões', sub: 'Por que Plutão mudou de categoria', art: 'plutao' },
+  { to: 'fenomenos', title: 'Fenômenos da Terra', sub: 'Sol da meia-noite, eclipses, auroras', art: 'terra' },
+  { to: 'extremo', title: 'Universo extremo', sub: 'Buracos negros, quasares, raios cósmicos', probe: 'buraco-negro' },
+  { to: 'ceu', title: 'O céu da sua cidade', sub: 'Poluição luminosa', probe: 'galaxia' },
 ]
 
 function Menu({ label, active, screen, items, wide }) {
@@ -81,7 +85,7 @@ function Menu({ label, active, screen, items, wide }) {
                 onClick={it.onClick}
               >
                 <span className="cz-nav-menu-art">
-                  <Planet id={it.art} spin={false} />
+                  {it.probe ? <Probe probe={it.probe} /> : <Planet id={it.art} spin={false} />}
                 </span>
                 <span>
                   <strong>{it.title}</strong>
@@ -152,7 +156,7 @@ export default function Nav({ screen, navigate, logKm }) {
           label="Temas"
           screen={screen}
           active={TOPICS.some((t) => t.to === screen)}
-          items={TOPICS.map((t) => ({ key: t.to, art: t.art, title: t.title, sub: t.sub, onClick: () => navigate(t.to) }))}
+          items={TOPICS.map((t) => ({ key: t.to, art: t.art, probe: t.probe, title: t.title, sub: t.sub, onClick: () => navigate(t.to) }))}
         />
       </nav>
 

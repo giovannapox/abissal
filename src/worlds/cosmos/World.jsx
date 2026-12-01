@@ -9,14 +9,18 @@ import Body from './screens/Body'
 import Journey from './screens/Journey'
 import Rotation from './screens/Rotation'
 import Dwarfs from './screens/Dwarfs'
+import Phenomena from './screens/Phenomena'
+import Extreme from './screens/Extreme'
+import NightSky from './screens/NightSky'
 import { findBody } from './data/bodies'
 import { formatKm } from './utils/format'
 import { readRoute, worldHash } from '../../core/router'
 import './cosmos.css'
+import './topics.css'
 
-const PAGES = ['sistema', 'viagem', 'rotacao', 'anoes']
+const PAGES = ['sistema', 'viagem', 'rotacao', 'anoes', 'fenomenos', 'extremo', 'ceu']
 
-// Rotas (depois de #/cosmos/): "home" | "sistema" | "viagem" | "rotacao" | "anoes" | "astro/<id>"
+// Rotas (depois de #/cosmos/): "home" | "sistema" | "viagem" | "rotacao" | "anoes" | "fenomenos" | "extremo" | "ceu" | "astro/<id>"
 function parseHash() {
   const h = readRoute().path
   if (PAGES.includes(h)) return h
@@ -31,6 +35,9 @@ function describe(screen) {
   if (screen === 'viagem') return { label: 'A Viagem', km: 0 }
   if (screen === 'rotacao') return { label: 'Rotação e eixo', km: 149.6e6 }
   if (screen === 'anoes') return { label: 'Planetas anões', km: 5.2e9 }
+  if (screen === 'fenomenos') return { label: 'Fenômenos da Terra', km: 0 }
+  if (screen === 'extremo') return { label: 'Universo extremo', km: 2.6e17 }
+  if (screen === 'ceu') return { label: 'O céu da sua cidade', km: 0 }
   const b = findBody(screen.slice(6))
   return { label: b.name, km: b.fromEarthKm }
 }
@@ -90,6 +97,9 @@ export default function World() {
   else if (screen === 'viagem') content = <Journey navigate={navigate} logKm={logKm} />
   else if (screen === 'rotacao') content = <Rotation />
   else if (screen === 'anoes') content = <Dwarfs navigate={navigate} />
+  else if (screen === 'fenomenos') content = <Phenomena />
+  else if (screen === 'extremo') content = <Extreme />
+  else if (screen === 'ceu') content = <NightSky />
   else content = <Body body={findBody(screen.slice(6))} navigate={navigate} />
 
   return (

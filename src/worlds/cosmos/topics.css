@@ -1,0 +1,914 @@
+/* Abas Fenômenos da Terra, Universo extremo e O céu da sua cidade. Isolado por data-world="cosmos". */
+
+/* ---------- Peças comuns ---------- */
+.cz-field {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 8px 16px;
+}
+
+.cz-field > label {
+  display: contents;
+}
+
+.cz-field > span,
+.cz-field label span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.cz-field label strong {
+  justify-self: end;
+  font: 500 18px var(--mono);
+}
+
+.cz-field > .cz-btn,
+.cz-field > .cz-chips,
+.cz-field > p,
+.cz-field > select {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+label.cz-field {
+  grid-template-columns: 1fr;
+}
+
+.cz-field select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--glass-strong);
+  color: var(--text);
+  font: 500 15px var(--sans);
+}
+
+.cz-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cz-chips button {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(178, 140, 255, 0.05);
+  font-size: 13px;
+  color: var(--muted);
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.cz-chips button:hover {
+  color: var(--text);
+  border-color: var(--violet);
+}
+
+.cz-chips button.is-on {
+  background: rgba(178, 140, 255, 0.18);
+  border-color: var(--violet);
+  color: var(--text);
+}
+
+.cz-sky-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.cz-sky-note b {
+  color: var(--text);
+}
+
+.cz-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.cz-grid-cards.is-stack {
+  grid-template-columns: 1fr;
+  margin-top: 0;
+}
+
+.cz-info-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+}
+
+.cz-info-card.is-good {
+  border-color: rgba(120, 230, 180, 0.35);
+}
+
+.cz-info-card h3 {
+  margin: 0;
+  font: 500 26px/1.1 var(--display);
+}
+
+.cz-info-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.cz-mini-art {
+  width: 96px;
+  height: 96px;
+  overflow: visible;
+}
+
+.cz-sp-tick {
+  fill: var(--faint);
+  font: 500 11px var(--mono);
+  letter-spacing: 0.1em;
+}
+
+.cz-sp-tick.is-on {
+  fill: var(--violet-soft);
+  font-weight: 700;
+}
+
+/* ---------- Sol da meia-noite ---------- */
+.cz-sunpath {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.cz-sunpath-stage {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.cz-sunpath-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cz-sp-sky {
+  transition: opacity 0.6s;
+}
+
+.cz-sunpath-stage[data-state='noite'] .cz-sp-sky {
+  opacity: 0.25;
+}
+
+.cz-sp-sun {
+  filter: drop-shadow(0 0 12px #ffd27a);
+}
+
+.cz-sunpath-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--line);
+  font: 600 13px var(--mono);
+  color: #ffd27a;
+}
+
+.cz-sunpath-controls {
+  display: grid;
+  gap: 22px;
+}
+
+/* ---------- Estações ---------- */
+.cz-seasons {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.cz-seasons svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.cz-season-sun {
+  filter: drop-shadow(0 0 24px #ffcf6b);
+}
+
+.cz-seasons-side {
+  display: grid;
+  gap: 20px;
+}
+
+.cz-season-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.cz-season-pair > div {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+}
+
+.cz-season-pair span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cz-season-pair strong {
+  font: 500 32px var(--display);
+}
+
+/* ---------- Fases da Lua ---------- */
+.cz-moonphase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.cz-moonphase-stage svg {
+  width: min(360px, 100%);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 0 40px rgba(251, 247, 234, 0.25));
+}
+
+.cz-moonphase-side {
+  display: grid;
+  gap: 18px;
+}
+
+.cz-moonphase-name {
+  font: 500 clamp(36px, 4vw, 54px)/1 var(--display);
+}
+
+/* ---------- Eclipses ---------- */
+.cz-eclipse-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.cz-eclipse {
+  display: grid;
+  gap: 16px;
+}
+
+.cz-eclipse svg {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+}
+
+.cz-eclipse-sky {
+  fill: color-mix(in srgb, #3f6fb8 calc((1 - var(--dark)) * 100%), #04030c);
+  transition: fill 0.2s;
+}
+
+.cz-diamond {
+  filter: drop-shadow(0 0 8px #fff);
+  animation: cz-blink 1.4s ease-in-out infinite;
+}
+
+/* ---------- Aurora ---------- */
+.cz-aurora {
+  position: relative;
+  height: 280px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(#03040e, #0b1430 70%, #0d1a2c);
+}
+
+.cz-aurora span {
+  position: absolute;
+  left: -20%;
+  width: 140%;
+  height: 70%;
+  top: 0;
+  background: linear-gradient(180deg, rgba(255, 70, 140, 0.0) 0%, rgba(190, 80, 255, 0.35) 25%, rgba(70, 255, 160, 0.7) 60%, rgba(70, 255, 160, 0) 100%);
+  filter: blur(14px);
+  mask-image: repeating-linear-gradient(90deg, #000 0 3%, rgba(0, 0, 0, 0.4) 5% 7%, #000 9% 12%);
+  transform-origin: 50% 100%;
+  animation: cz-aurora 9s ease-in-out infinite alternate;
+  opacity: 0.85;
+}
+
+.cz-aurora span:nth-child(2) {
+  top: 8%;
+  animation-duration: 13s;
+  animation-delay: -4s;
+  opacity: 0.55;
+}
+
+.cz-aurora span:nth-child(3) {
+  top: -6%;
+  animation-duration: 17s;
+  animation-delay: -9s;
+  opacity: 0.4;
+}
+
+@keyframes cz-aurora {
+  0% {
+    transform: translateX(-6%) skewX(-12deg) scaleY(0.9);
+  }
+  50% {
+    transform: translateX(4%) skewX(8deg) scaleY(1.08);
+  }
+  100% {
+    transform: translateX(8%) skewX(-4deg) scaleY(0.95);
+  }
+}
+
+.cz-aurora-ground {
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  background: #04050a;
+  clip-path: polygon(0 40%, 12% 20%, 22% 45%, 35% 10%, 48% 50%, 60% 25%, 74% 55%, 86% 18%, 100% 42%, 100% 100%, 0 100%);
+}
+
+/* ---------- Cor do céu ---------- */
+.cz-skycolor {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.cz-skycolor-view {
+  position: relative;
+  height: 300px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(var(--top), var(--bottom));
+  transition: background 0.4s;
+}
+
+.cz-skycolor-sun {
+  position: absolute;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  border-radius: 50%;
+  box-shadow: 0 0 60px 20px rgba(255, 200, 120, 0.5);
+}
+
+.cz-skycolor-ground {
+  position: absolute;
+  inset: auto 0 0;
+  height: 16%;
+  background: #0b0a14;
+}
+
+.cz-skycolor > div:last-child {
+  display: grid;
+  gap: 18px;
+}
+
+/* ---------- Universo extremo ---------- */
+.cz-extreme-head {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.cz-extreme-head > div {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.cz-extreme-hero {
+  width: min(460px, 100%);
+  justify-self: center;
+}
+
+.cz-squeeze {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 40px;
+  align-items: center;
+}
+
+.cz-squeeze > .cz-chips {
+  grid-column: 1 / -1;
+}
+
+.cz-squeeze-stage {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 380px;
+  width: 100%;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+}
+
+.cz-squeeze-ball {
+  width: 82%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  grid-area: 1 / 1;
+  box-shadow: inset -30px -30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.cz-squeeze-ball.is-voce {
+  border-radius: 40% 40% 30% 30%;
+  width: 40%;
+  background: radial-gradient(circle at 40% 35%, #ffd9b8, #b07a5a);
+}
+.cz-squeeze-ball.is-terra {
+  background: radial-gradient(circle at 35% 35%, #6fb4ff, #1d4d8f 60%, #0b2347);
+}
+.cz-squeeze-ball.is-sol {
+  background: radial-gradient(circle at 40% 40%, #fff3c4, #ffb347 55%, #e0661a);
+  box-shadow: 0 0 60px #ffb347;
+}
+.cz-squeeze-ball.is-sgr,
+.cz-squeeze-ball.is-m87 {
+  background: radial-gradient(circle, #fff1c9, #ffb36b 30%, rgba(178, 140, 255, 0.35) 60%, transparent 70%);
+}
+
+.cz-squeeze-hole {
+  grid-area: 1 / 1;
+  width: 100%;
+}
+
+.cz-squeeze-info {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+.cz-squeeze-info strong {
+  font: 500 clamp(30px, 3.4vw, 46px)/1.05 var(--display);
+  word-break: break-word;
+}
+
+.cz-squeeze-info p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.cz-falling {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.cz-falling-stage {
+  position: relative;
+  height: 320px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: radial-gradient(circle at 82% 50%, rgba(255, 179, 107, 0.12), transparent 50%), var(--glass);
+  overflow: hidden;
+}
+
+.cz-falling-hole {
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  width: 320px;
+  transform: translateY(-50%);
+}
+
+.cz-astronaut {
+  position: absolute;
+  top: 50%;
+  width: 46px;
+  height: 92px;
+  margin-top: -46px;
+  overflow: visible;
+}
+
+.cz-falling-side {
+  display: grid;
+  gap: 18px;
+}
+
+.cz-falling-read {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+}
+
+.cz-falling-read span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.cz-falling-read strong {
+  font: 500 30px var(--mono);
+  color: #ffb36b;
+}
+
+.cz-eht {
+  display: block;
+  width: 120px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #000 30%, #ff9a3c 38%, #ffcf6b 44%, #b8461a 54%, transparent 66%);
+  filter: blur(2px);
+  animation: cz-breathe 6s ease-in-out infinite;
+}
+
+.cz-eht.is-sgr {
+  background: radial-gradient(circle, #000 30%, #ff8a3c 39%, #ffb36b 45%, #a03a1a 55%, transparent 66%);
+  filter: blur(3px);
+}
+
+.cz-pulsar-spin {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: cz-rotate 1.6s linear infinite;
+}
+
+.cz-jet {
+  animation: cz-blink 2.4s ease-in-out infinite;
+}
+
+.cz-burst {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: cz-burst 2.6s ease-out infinite;
+}
+
+@keyframes cz-burst {
+  0% {
+    transform: scale(0.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
+
+.cz-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cz-burst 2s ease-out infinite;
+}
+
+/* Chuveiro de partículas */
+.cz-shower-energy {
+  max-width: 520px;
+  margin-bottom: 18px;
+}
+
+.cz-shower {
+  position: relative;
+  height: 460px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.cz-shower canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cz-shower-alt span {
+  position: absolute;
+  left: 16px;
+  font: 500 11px var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+
+.cz-shower-fire {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.cz-shower-legend {
+  position: absolute;
+  right: 14px;
+  bottom: 40px;
+  margin: 0;
+  padding: 12px 14px;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  border-radius: 14px;
+  background: var(--glass-strong);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cz-shower-legend li::before {
+  content: '';
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  margin-right: 8px;
+  vertical-align: middle;
+  border-radius: 2px;
+  background: var(--c);
+}
+
+/* Cherenkov */
+.cz-cherenkov {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.cz-cherenkov-stage {
+  position: relative;
+  height: 340px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: box-shadow 0.5s;
+}
+
+.cz-cherenkov-stage.is-over {
+  box-shadow: 0 0 60px -10px rgba(80, 150, 255, 0.6);
+  border-color: rgba(110, 170, 255, 0.6);
+}
+
+.cz-cherenkov-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cz-cherenkov-flag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(60, 120, 255, 0.25);
+  border: 1px solid rgba(110, 170, 255, 0.6);
+  font: 600 13px var(--mono);
+  color: #cfe2ff;
+}
+
+.cz-cherenkov-side {
+  display: grid;
+  gap: 20px;
+}
+
+.cz-cherenkov-read {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+}
+
+.cz-cherenkov-read div {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+}
+
+.cz-cherenkov-read dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cz-cherenkov-read dd {
+  margin: 4px 0 0;
+  font: 500 18px var(--mono);
+}
+
+/* CTAO */
+.cz-ctao {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.cz-ctao svg {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+}
+
+.cz-ctao-caption {
+  fill: #cfe2ff;
+  font: 500 13px var(--mono);
+}
+
+/* ---------- O céu da sua cidade ---------- */
+.cz-sky-tool {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.cz-dome-wrap {
+  display: grid;
+  gap: 12px;
+}
+
+.cz-dome {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line), 0 30px 120px -30px rgba(124, 77, 255, 0.45);
+}
+
+.cz-dome-hint {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.cz-sky-panel {
+  display: grid;
+  gap: 22px;
+  padding: 26px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 100px;
+}
+
+.cz-sky-panel > .cz-btn {
+  justify-self: start;
+}
+
+.cz-sky-level {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.cz-sky-level b {
+  color: var(--text);
+}
+
+.cz-lights {
+  justify-self: stretch !important;
+  justify-content: center;
+}
+
+.cz-sky-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.cz-sky-toggles label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.cz-sky-toggles input {
+  accent-color: var(--violet);
+}
+
+.cz-sky-count {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.cz-sky-count > div:not(.cz-sky-bar) {
+  display: grid;
+}
+
+.cz-sky-count span,
+.cz-sky-count small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cz-sky-count strong {
+  font: 500 34px var(--mono);
+}
+
+.cz-sky-bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(178, 140, 255, 0.12);
+  overflow: hidden;
+}
+
+.cz-sky-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ffb36b, var(--violet));
+}
+
+.cz-sky-foot {
+  margin: 20px 0 0;
+  font-size: 12px;
+  color: var(--faint);
+  max-width: 80ch;
+}
+
+.cz-facts-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.cz-fact-big {
+  display: grid;
+  gap: 8px;
+  padding: 26px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+}
+
+.cz-fact-big strong {
+  font: 500 clamp(44px, 5vw, 64px)/1 var(--display);
+  color: var(--violet);
+}
+
+.cz-fact-big p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---------- Telas menores ---------- */
+@media (max-width: 960px) {
+  .cz-sunpath,
+  .cz-seasons,
+  .cz-moonphase,
+  .cz-eclipse-row,
+  .cz-skycolor,
+  .cz-extreme-head,
+  .cz-squeeze,
+  .cz-falling,
+  .cz-cherenkov,
+  .cz-sky-tool {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cz-sky-panel {
+    position: static;
+  }
+
+  .cz-shower-legend {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cz-aurora span,
+  .cz-pulsar-spin,
+  .cz-burst,
+  .cz-ripple,
+  .cz-eht,
+  .cz-jet {
+    animation: none;
+  }
+}
