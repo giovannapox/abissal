@@ -25,6 +25,7 @@ const scope = ([id, dir]) =>
 export default defineConfig({
   plugins: [react()],
   css: { postcss: { plugins: Object.entries(SCOPES).map(scope) } },
-  // No GitHub Pages o site fica em /<nome-do-repo>/; o workflow define BASE_PATH.
-  base: process.env.BASE_PATH || '/',
+  // Caminhos relativos: o site funciona em qualquer pasta (no GitHub Pages, /<nome-do-repo>/), mesmo se o repositório
+  // mudar de nome. As rotas são por # (#/cosmos/...), então a página é sempre o mesmo index.html.
+  base: process.env.BASE_PATH || './',
 })
