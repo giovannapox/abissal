@@ -24,10 +24,13 @@ const Pill = () => <motion.span layoutId="cz-nav-pill" className="cz-nav-pill" t
 export const TOPICS = [
   { to: 'nave', title: 'Pilotar a nave', sub: 'Voe entre galáxias até a teia cósmica', probe: 'galaxia' },
   { to: 'escala', title: 'Comparar tamanhos', sub: 'Da Lua às maiores estrelas', art: 'sol' },
+  { to: 'tempo', title: 'A história do universo', sub: 'Do Big Bang à última luz', probe: 'buraco-negro' },
+  { to: 'ese', title: 'E se…?', sub: 'Experimentos impossíveis', art: 'lua' },
+  { to: 'vida', title: 'Vida no universo', sub: 'Estamos sozinhos?', art: 'europa' },
   { to: 'rotacao', title: 'Rotação e eixo', sub: 'Como cada planeta gira', art: 'urano' },
   { to: 'anoes', title: 'Planetas anões', sub: 'Por que Plutão mudou de categoria', art: 'plutao' },
   { to: 'fenomenos', title: 'Fenômenos da Terra', sub: 'Sol da meia-noite, eclipses, auroras', art: 'terra' },
-  { to: 'extremo', title: 'Universo extremo', sub: 'Buracos negros, quasares, raios cósmicos', probe: 'buraco-negro' },
+  { to: 'extremo', title: 'Universo extremo', sub: 'Buracos negros, quasares, raios cósmicos', art: 'antares' },
   { to: 'ceu', title: 'O céu da sua cidade', sub: 'Poluição luminosa', probe: 'nebulosa' },
 ]
 
@@ -147,7 +150,7 @@ export default function Nav({ screen, navigate, logKm }) {
       </nav>
 
       {/* Na nave, o painel dela já mostra a distância. */}
-      <div className="cz-nav-readout" style={screen === 'nave' ? { visibility: 'hidden' } : undefined}>
+      <div className="cz-nav-readout" style={screen === 'nave' || screen === 'tempo' ? { visibility: 'hidden' } : undefined}>
         <span className="cz-eyebrow">Distância da Terra</span>
         <motion.span className="cz-nav-distance">{distance}</motion.span>
       </div>

@@ -14,6 +14,9 @@ import Extreme from './screens/Extreme'
 import NightSky from './screens/NightSky'
 import Scale from './screens/Scale'
 import Bodies from './screens/Bodies'
+import Timeline from './screens/Timeline'
+import WhatIf from './screens/WhatIf'
+import Life from './screens/Life'
 
 // A nave usa three.js: só baixa quando alguém entra nela.
 const Flight = lazy(() => import('./screens/Flight'))
@@ -24,10 +27,11 @@ import './cosmos.css'
 import './topics.css'
 import './flight.css'
 import './catalog.css'
+import './extras.css'
 
-const PAGES = ['sistema', 'viagem', 'rotacao', 'anoes', 'fenomenos', 'extremo', 'ceu', 'escala', 'nave', 'astros']
+const PAGES = ['sistema', 'viagem', 'rotacao', 'anoes', 'fenomenos', 'extremo', 'ceu', 'escala', 'nave', 'astros', 'tempo', 'ese', 'vida']
 
-// Rotas (depois de #/cosmos/): "home" | "sistema" | "viagem" | "rotacao" | "anoes" | "fenomenos" | "extremo" | "ceu" | "escala" | "nave" | "astros" | "astro/<id>"
+// Rotas (depois de #/cosmos/): "home" | "sistema" | "viagem" | "rotacao" | "anoes" | "fenomenos" | "extremo" | "ceu" | "escala" | "nave" | "astros" | "tempo" | "ese" | "vida" | "astro/<id>"
 function parseHash() {
   const h = readRoute().path
   if (PAGES.includes(h)) return h
@@ -47,6 +51,9 @@ function describe(screen) {
   if (screen === 'ceu') return { label: 'O céu da sua cidade', km: 0 }
   if (screen === 'escala') return { label: 'Comparar tamanhos', km: 0 }
   if (screen === 'astros') return { label: 'Todos os astros', km: 0 }
+  if (screen === 'tempo') return { label: 'A história do universo', km: 0 }
+  if (screen === 'ese') return { label: 'E se…?', km: 0 }
+  if (screen === 'vida') return { label: 'Vida no universo', km: 0 }
   if (screen === 'nave') return { label: 'A nave', km: 2.6e17 }
   const b = findBody(screen.slice(6))
   return { label: b.name, km: b.fromEarthKm }
@@ -112,6 +119,9 @@ export default function World() {
   else if (screen === 'ceu') content = <NightSky />
   else if (screen === 'escala') content = <Scale />
   else if (screen === 'astros') content = <Bodies navigate={navigate} />
+  else if (screen === 'tempo') content = <Timeline navigate={navigate} />
+  else if (screen === 'ese') content = <WhatIf />
+  else if (screen === 'vida') content = <Life navigate={navigate} />
   else if (screen === 'nave')
     content = (
       <Suspense fallback={<div className="cz-flight-loading">Ligando os motores…</div>}>

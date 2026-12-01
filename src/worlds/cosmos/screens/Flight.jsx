@@ -526,20 +526,41 @@ export default function Flight({ navigate }) {
   useEffect(() => {
     const el = canvas.current
     let drag = null
+    // Dedos na tela: um dedo olha/gira; dois dedos fazem pinça (como a rodinha do mouse).
+    const fingers = new Map()
+    let pinch = 0
+    const spread = () => {
+      const [a, b] = [...fingers.values()]
+      return Math.hypot(a.x - b.x, a.y - b.y)
+    }
     const onDown = (e) => {
       engaged.current = true
-      drag = { x: e.clientX, y: e.clientY }
+      fingers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (fingers.size === 2) {
+        pinch = spread()
+        drag = null
+      } else {
+        drag = { x: e.clientX, y: e.clientY }
+      }
       engine.current?.dragging(true)
       el.setPointerCapture(e.pointerId)
     }
     const onMove = (e) => {
+      if (fingers.has(e.pointerId)) fingers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (fingers.size === 2) {
+        const d = spread()
+        engine.current?.wheel((pinch - d) * 3)
+        pinch = d
+        return
+      }
       if (!drag) return
       engine.current?.look(e.clientX - drag.x, e.clientY - drag.y)
       drag = { x: e.clientX, y: e.clientY }
     }
-    const onUp = () => {
+    const onUp = (e) => {
+      fingers.delete(e.pointerId)
       drag = null
-      engine.current?.dragging(false)
+      if (!fingers.size) engine.current?.dragging(false)
     }
     const onWheel = (e) => {
       e.preventDefault()
@@ -688,6 +709,30 @@ export default function Flight({ navigate }) {
             </motion.div>
           )}
         </AnimatePresence>
+
+        <div className="cz-flight-thrust" aria-label="Controles da nave">
+          {[
+            ['w', '▲', 'Acelerar'],
+            ['s', '▼', 'Ré'],
+          ].map(([k, icon, label]) => (
+            <button
+              key={k}
+              aria-label={label}
+              onPointerDown={(e) => {
+                e.currentTarget.setPointerCapture(e.pointerId)
+                engaged.current = true
+                engine.current?.freeFlight()
+                engine.current?.keys.add(k)
+              }}
+              onPointerUp={() => engine.current?.keys.delete(k)}
+              onPointerCancel={() => engine.current?.keys.delete(k)}
+              onContextMenu={(e) => e.preventDefault()}
+            >
+              <span>{icon}</span>
+              <small>{label}</small>
+            </button>
+          ))}
+        </div>
 
         <p className="cz-flight-help">
           Clique num destino para voar até ele · arraste para olhar ou girar em volta · <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> para pilotar ·{' '}

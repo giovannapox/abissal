@@ -528,3 +528,146 @@
   max-height: 7.5em;
   overflow-y: auto;
 }
+
+/* Botões de acelerar: aparecem em telas de toque */
+.cz-flight-thrust {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 70px;
+  display: none;
+  gap: 10px;
+}
+
+.cz-flight-thrust button {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(10, 8, 26, 0.7);
+  backdrop-filter: blur(6px);
+  color: var(--text);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cz-flight-thrust button:active {
+  border-color: var(--violet);
+  background: rgba(178, 140, 255, 0.25);
+}
+
+.cz-flight-thrust span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.cz-flight-thrust small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+@media (pointer: coarse), (max-width: 820px) {
+  .cz-flight-thrust {
+    display: grid;
+  }
+}
+
+/* Nave no celular: tudo mais compacto, destinos numa faixa embaixo */
+@media (max-width: 820px) {
+  .cz-flight-hud {
+    padding: 118px 16px 14px;
+  }
+
+  .cz-flight-top {
+    gap: 10px;
+  }
+
+  .cz-flight-top h1 {
+    font-size: 30px;
+  }
+
+  .cz-flight-top p {
+    display: none;
+  }
+
+  .cz-flight-read {
+    gap: 4px;
+  }
+
+  .cz-flight-read div:last-child {
+    display: none;
+  }
+
+  .cz-flight-read dt {
+    font-size: 9px;
+  }
+
+  .cz-flight-read dd {
+    font-size: 13px;
+  }
+
+  .cz-flight-side {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 12px;
+    justify-items: stretch;
+    padding: 0 16px;
+  }
+
+  .cz-flight-side > .cz-eyebrow {
+    display: none;
+  }
+
+  .cz-flight-dests {
+    display: flex;
+    max-height: none;
+    min-height: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .cz-flight-dests button {
+    flex: none;
+  }
+
+  .cz-flight-side > .cz-flight-out {
+    position: absolute;
+    right: 16px;
+    bottom: 54px;
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .cz-flight-thrust {
+    bottom: 60px;
+    left: 16px;
+  }
+
+  .cz-flight-thrust button {
+    width: 56px;
+    height: 56px;
+  }
+
+  .cz-flight-card {
+    bottom: 136px;
+    padding: 16px 18px;
+  }
+
+  .cz-flight-card strong {
+    font-size: 22px;
+  }
+
+  .cz-flight-card p {
+    max-height: 4.8em;
+    font-size: 13px;
+  }
+
+  .cz-flight-label {
+    font-size: 10px;
+  }
+}

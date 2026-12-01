@@ -1,0 +1,837 @@
+/* Linha do tempo, E se…? e Vida no universo. Isolado por data-world="cosmos". */
+
+/* ---------- Linha do tempo ---------- */
+.cz-time-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.cz-time-art .cz-probe,
+.cz-time-art .cz-planet {
+  width: 100%;
+}
+
+.cz-time-tag {
+  fill: rgba(243, 236, 255, 0.7);
+  font: 500 9px var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.cz-time-calendar {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.cz-time-calendar strong {
+  font: 500 16px var(--mono);
+  color: var(--violet-soft);
+}
+
+.cz-epochs.is-future .cz-time-calendar strong {
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.cz-rail button.is-now .cz-rail-dot {
+  border-color: #ffd27a;
+  box-shadow: 0 0 10px #ffd27a;
+}
+
+.cz-time-planet {
+  position: relative;
+}
+
+.cz-time-here {
+  position: absolute;
+  left: 50%;
+  bottom: -8%;
+  transform: translateX(-50%);
+  font: 500 12px var(--mono);
+  letter-spacing: 0.12em;
+  color: #ffd27a;
+  white-space: nowrap;
+}
+
+.cz-time-bang {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cz-bang 3.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+@keyframes cz-bang {
+  0% {
+    transform: scale(0.05);
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+.cz-time-inflate {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: cz-inflate 3s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+
+@keyframes cz-inflate {
+  0% {
+    transform: scale(0.02);
+  }
+  60%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+.cz-blink-soft {
+  animation: cz-blink 2.6s ease-in-out infinite;
+}
+
+.cz-time-jitter {
+  animation: cz-jitter 0.5s steps(3) infinite;
+}
+
+@keyframes cz-jitter {
+  33% {
+    transform: translate(2px, -2px);
+  }
+  66% {
+    transform: translate(-2px, 1px);
+  }
+}
+
+.cz-time-ignite {
+  animation: cz-ignite 3.5s ease-out infinite;
+}
+
+@keyframes cz-ignite {
+  0% {
+    opacity: 0;
+  }
+  30%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+.cz-time-crack {
+  animation: cz-blink 1.8s ease-in-out infinite;
+}
+
+.cz-time-theia {
+  animation: cz-theia 4s ease-in infinite;
+}
+
+@keyframes cz-theia {
+  0% {
+    transform: translate(40px, -40px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-30px, 30px);
+    opacity: 1;
+  }
+  75%,
+  100% {
+    transform: translate(-30px, 30px);
+    opacity: 0;
+  }
+}
+
+.cz-time-wobble {
+  animation: cz-wobble 4s ease-in-out infinite;
+}
+
+@keyframes cz-wobble {
+  50% {
+    transform: scale(1.08, 0.94) rotate(4deg);
+  }
+}
+
+.cz-time-bubble {
+  animation: cz-bubble 4s linear infinite;
+}
+
+@keyframes cz-bubble {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-150px);
+    opacity: 0;
+  }
+}
+
+.cz-time-swim {
+  animation: cz-swim 5s ease-in-out infinite;
+}
+
+@keyframes cz-swim {
+  50% {
+    transform: translate(6px, -10px) rotate(6deg);
+  }
+}
+
+.cz-time-walk {
+  animation: cz-walk 1.6s ease-in-out infinite;
+}
+
+@keyframes cz-walk {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.cz-time-impact {
+  animation: cz-impact 3s ease-in infinite;
+}
+
+@keyframes cz-impact {
+  0% {
+    transform: translate(60px, -60px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  54% {
+    opacity: 1;
+  }
+}
+
+.cz-time-flash {
+  animation: cz-flash 3s ease-out infinite;
+}
+
+@keyframes cz-flash {
+  0%,
+  52% {
+    r: 0;
+    opacity: 0;
+  }
+  58% {
+    r: 40px;
+    opacity: 1;
+  }
+  100% {
+    r: 90px;
+    opacity: 0;
+  }
+}
+
+.cz-time-steam {
+  animation: cz-steam 3s ease-out infinite;
+}
+
+@keyframes cz-steam {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+}
+
+.cz-time-merge {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.cz-time-merge span {
+  position: absolute;
+  width: 62%;
+  top: 19%;
+}
+
+.cz-time-merge .is-a {
+  left: 0;
+  animation: cz-merge-a 8s ease-in-out infinite alternate;
+}
+
+.cz-time-merge .is-b {
+  right: 0;
+  transform: rotate(140deg);
+  animation: cz-merge-b 8s ease-in-out infinite alternate;
+}
+
+@keyframes cz-merge-a {
+  to {
+    transform: translateX(28%) rotate(25deg);
+  }
+}
+
+@keyframes cz-merge-b {
+  to {
+    transform: translateX(-28%) rotate(110deg);
+  }
+}
+
+.cz-time-fade {
+  animation: cz-fade 5s ease-in-out infinite alternate;
+}
+
+@keyframes cz-fade {
+  to {
+    opacity: 0.1;
+  }
+}
+
+.cz-time-last {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cz-last 6s ease-out infinite;
+}
+
+@keyframes cz-last {
+  0%,
+  70% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  78% {
+    transform: scale(14);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(20);
+    opacity: 0;
+  }
+}
+
+/* ---------- E se…? ---------- */
+.cz-whatif-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.cz-whatif-stage {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 420px;
+  width: 100%;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+}
+
+.cz-whatif-side {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+.cz-effects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.cz-effects li {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border-left: 2px solid var(--violet);
+  background: rgba(178, 140, 255, 0.06);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cz-effects span {
+  color: var(--muted);
+}
+
+.cz-whatif-read {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  width: 100%;
+}
+
+.cz-whatif-read div {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+}
+
+.cz-whatif-read dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cz-whatif-read dd {
+  margin: 6px 0 0;
+  font: 500 22px var(--display);
+}
+
+.cz-whatif-side .cz-field {
+  width: 100%;
+}
+
+/* Sem Lua */
+.cz-moonless-earth {
+  grid-area: 1 / 1;
+  width: 38%;
+  z-index: 1;
+}
+
+.cz-tide {
+  grid-area: 1 / 1;
+  width: 50%;
+  height: 42%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(111, 180, 255, 0.5), rgba(111, 180, 255, 0.05));
+  animation: cz-rotate 16s linear infinite;
+  transition: width 1.2s var(--ease), height 1.2s var(--ease);
+}
+
+.cz-moonless[data-gone='true'] .cz-tide {
+  width: 43%;
+  height: 40%;
+  animation-duration: 60s;
+}
+
+.cz-moonless-orbit {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 92%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed var(--line);
+  animation: cz-rotate 16s linear infinite;
+}
+
+.cz-moonless-orbit span {
+  position: absolute;
+  top: 50%;
+  right: -7%;
+  width: 14%;
+  margin-top: -7%;
+}
+
+/* Rotação rápida */
+.cz-spin-earth {
+  grid-area: 1 / 1;
+  width: 70%;
+}
+
+.cz-spin-person {
+  grid-area: 1 / 1;
+  align-self: start;
+  margin-top: 10%;
+  font-size: 34px;
+}
+
+/* Sol buraco negro */
+.cz-sunhole {
+  border-radius: 50%;
+  transition: background 2s;
+}
+
+.cz-sunhole.is-dark {
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.6), transparent 70%);
+}
+
+.cz-sunhole-center {
+  grid-area: 1 / 1;
+  width: 32%;
+  display: grid;
+}
+
+.cz-sunhole-center > span {
+  grid-area: 1 / 1;
+}
+
+.cz-sunhole-bh {
+  width: 70%;
+  justify-self: center;
+}
+
+.cz-sunhole-orbit {
+  grid-area: 1 / 1;
+  width: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed var(--line);
+  animation: cz-rotate 12s linear infinite;
+  position: relative;
+}
+
+.cz-sunhole-orbit span {
+  position: absolute;
+  top: 50%;
+  right: -6%;
+  width: 12%;
+  margin-top: -6%;
+  transition: filter 2s;
+}
+
+.cz-sunhole.is-dark .cz-sunhole-orbit span {
+  filter: brightness(0.15) saturate(0.3);
+}
+
+/* Túnel */
+.cz-tunnel-earth {
+  position: relative;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffcf6b 0 14%, #e2541c 15% 34%, #a3471c 35% 62%, #6b3a22 63% 96%, #3f8a5a 97%);
+}
+
+.cz-tunnel-hole {
+  position: absolute;
+  left: 50%;
+  top: -4%;
+  bottom: -4%;
+  width: 6%;
+  margin-left: -3%;
+  background: rgba(8, 6, 20, 0.85);
+  border-radius: 6px;
+}
+
+.cz-tunnel-person {
+  position: absolute;
+  left: 50%;
+  top: -14%;
+  font-size: 26px;
+  transform: translateX(-50%);
+}
+
+.cz-tunnel-person.is-falling {
+  animation: cz-tunnel 6s ease-in-out infinite alternate;
+}
+
+@keyframes cz-tunnel {
+  to {
+    top: 96%;
+    transform: translateX(-50%) rotate(180deg);
+  }
+}
+
+/* Quanto tempo leva */
+.cz-howlong {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.cz-howlong-pick {
+  display: grid;
+  gap: 12px;
+}
+
+.cz-howlong-result {
+  display: grid;
+  gap: 10px;
+  padding: 28px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+}
+
+.cz-howlong-result span,
+.cz-howlong-result small {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cz-howlong-result strong {
+  font: 500 clamp(36px, 4.5vw, 58px)/1 var(--display);
+  color: var(--violet-soft);
+}
+
+/* ---------- Vida no universo ---------- */
+.cz-hab {
+  display: grid;
+  gap: 20px;
+}
+
+.cz-hab-svg {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+}
+
+.cz-hab-tag {
+  font: 600 11px var(--mono);
+  letter-spacing: 0.12em;
+}
+
+.cz-hab-tick {
+  fill: var(--faint);
+  font: 500 11px var(--mono);
+}
+
+.cz-hab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.cz-hab-verdict {
+  display: grid;
+  gap: 6px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+}
+
+.cz-hab-verdict strong {
+  font: 500 30px/1.1 var(--display);
+}
+
+.cz-hab-verdict span {
+  font: 500 13px var(--mono);
+  color: var(--muted);
+}
+
+.cz-hab-verdict p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.cz-hab-verdict.is-good {
+  border-color: rgba(79, 209, 139, 0.6);
+}
+
+.cz-hab-verdict.is-good strong {
+  color: #8ff0b4;
+}
+
+.cz-hab-verdict.is-hot strong {
+  color: #ff9a6a;
+}
+
+.cz-hab-verdict.is-cold strong {
+  color: #a8d4ff;
+}
+
+.cz-transit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.cz-transit svg {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+}
+
+.cz-transit-planet {
+  animation: cz-transit-p 6s linear infinite;
+}
+
+@keyframes cz-transit-p {
+  from {
+    cx: 120px;
+  }
+  to {
+    cx: 480px;
+  }
+}
+
+.cz-transit-dot {
+  offset-path: path('M20,230 L235,230 L262,252 L338,252 L365,230 L580,230');
+  animation: cz-transit-d 6s linear infinite;
+}
+
+@keyframes cz-transit-d {
+  from {
+    offset-distance: 28%;
+  }
+  to {
+    offset-distance: 72%;
+  }
+}
+
+.cz-transit-side {
+  display: grid;
+  gap: 12px;
+}
+
+.cz-transit-count {
+  font: 500 clamp(40px, 5vw, 64px)/1 var(--display);
+  color: var(--violet);
+}
+
+.cz-life-place {
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.3s, transform 0.4s var(--ease);
+}
+
+.cz-life-place:hover {
+  border-color: var(--violet);
+  transform: translateY(-3px);
+}
+
+.cz-life-art {
+  width: 70px;
+}
+
+.cz-life-place em {
+  font: normal 500 12px var(--mono);
+  color: var(--violet);
+}
+
+.cz-drake {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.cz-drake-sliders {
+  display: grid;
+  gap: 14px;
+}
+
+.cz-drake-sliders .cz-field label strong {
+  font-size: 15px;
+}
+
+.cz-drake-result {
+  position: sticky;
+  top: 110px;
+  display: grid;
+  gap: 12px;
+  padding: 26px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+}
+
+.cz-drake-result strong {
+  font: 500 clamp(48px, 6vw, 80px)/1 var(--display);
+  color: var(--violet-soft);
+}
+
+@media (max-width: 960px) {
+  .cz-whatif-row,
+  .cz-howlong,
+  .cz-hab-grid,
+  .cz-transit,
+  .cz-drake {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cz-drake-result {
+    position: static;
+  }
+
+  .cz-whatif-read {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cz-time-svg *,
+  .cz-time-merge span,
+  .cz-tide,
+  .cz-moonless-orbit,
+  .cz-sunhole-orbit,
+  .cz-tunnel-person,
+  .cz-transit-planet,
+  .cz-transit-dot {
+    animation: none !important;
+  }
+}
+
+/* ---------- Celular: menu de cima cabendo na tela ---------- */
+@media (max-width: 820px) {
+  /* O menu de Temas abre para baixo; com rolagem lateral ele ficava cortado. */
+  .cz-nav-links {
+    overflow: visible;
+    justify-content: center;
+  }
+
+  .cz-nav-link {
+    padding: 8px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* O logo do Cosmos já leva ao Início. */
+  .cz-nav-links > .cz-nav-link:first-child {
+    display: none;
+  }
+
+  .cz-nav-menu {
+    left: auto;
+    right: -8px;
+    width: calc(100vw - 48px);
+    grid-template-columns: 1fr;
+    max-height: 64vh;
+    overflow-y: auto;
+  }
+
+  /* Linha do tempo e Viagem: o aviso de rolar não cobre o texto. */
+  .cz-journey-hint {
+    display: none;
+  }
+
+  .cz-epochs .cz-rail {
+    width: 20px;
+  }
+
+  .cz-flight-read {
+    max-width: 52vw;
+  }
+
+  .cz-flight-hud {
+    padding-top: 132px;
+  }
+
+  .cz-flight-read dd {
+    white-space: normal;
+    line-height: 1.25;
+  }
+}
