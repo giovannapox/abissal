@@ -1,3 +1,5 @@
+import { STARS } from './stars'
+
 // Astros do Sistema Solar. Números arredondados de fontes da NASA; contagens de luas mudam conforme novas descobertas.
 // orbit: semieixo em UA, período em dias e longitude média em J2000 (graus), usada para pôr os planetas
 // nas posições aproximadas de hoje no mapa do sistema solar. dot: raio do planeta nesse mapa.
@@ -787,6 +789,8 @@ export const bodies = [
     ],
   },
 ]
+
+bodies.push(...STARS)
 
 export const findBody = (id) => bodies.find((b) => b.id === id)
 

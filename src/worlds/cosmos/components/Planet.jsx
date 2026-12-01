@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { ART } from './planetArt'
+import { STAR_ART } from '../data/stars'
 
 const R = 60
 
@@ -56,7 +57,7 @@ function Rings({ rings, half }) {
  * `spinSeconds` troca a duração de uma volta; `ringTilt` troca a inclinação dos anéis (0 = no plano do equador).
  */
 export default function Planet({ id, size, spin = true, spinSeconds, ringTilt, className = '' }) {
-  const base = ART[id]
+  const base = ART[id] || STAR_ART[id]
   const art = ringTilt == null || !base.rings ? base : { ...base, rings: { ...base.rings, tilt: ringTilt } }
   const uid = useId().replace(/:/g, '')
   const shade = `cz-shade-${uid}`
@@ -69,9 +70,9 @@ export default function Planet({ id, size, spin = true, spinSeconds, ringTilt, c
       <defs>
         {art.star ? (
           <radialGradient id={shade} cx="45%" cy="42%" r="62%">
-            <stop offset="0%" stopColor="#fff8dc" stopOpacity=".85" />
-            <stop offset="55%" stopColor="#ffd06a" stopOpacity="0" />
-            <stop offset="100%" stopColor="#c2410c" stopOpacity=".7" />
+            <stop offset="0%" stopColor={art.shade?.[0] || '#fff8dc'} stopOpacity=".85" />
+            <stop offset="55%" stopColor={art.shade?.[1] || '#ffd06a'} stopOpacity="0" />
+            <stop offset="100%" stopColor={art.shade?.[2] || '#c2410c'} stopOpacity=".7" />
           </radialGradient>
         ) : (
           <radialGradient id={shade} cx="32%" cy="30%" r="80%">

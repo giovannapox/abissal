@@ -912,3 +912,118 @@ label.cz-field {
     animation: none;
   }
 }
+
+/* Abas de eclipse */
+.cz-eclipses {
+  display: grid;
+  gap: 16px;
+}
+
+.cz-eclipse-tabs button {
+  font-size: 14px;
+  padding: 10px 16px;
+}
+
+.cz-ring-fire {
+  filter: drop-shadow(0 0 10px #ff9a3c);
+}
+
+/* Energia dos raios cósmicos */
+.cz-energy {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.cz-energy .cz-chips button small {
+  margin-left: 6px;
+  font: 500 11px var(--mono);
+  color: var(--faint);
+}
+
+.cz-shower-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.cz-energy-read {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  margin: 0;
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+}
+
+.cz-energy-read dt {
+  font: 500 10px var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.cz-energy-read dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.cz-energy-read dd.is-big {
+  font: 500 26px/1.1 var(--display);
+  color: var(--violet-soft);
+}
+
+.cz-energy-note {
+  margin-top: 14px;
+}
+
+@media (max-width: 960px) {
+  .cz-shower-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cena do CTAO */
+.cz-ctao-stage {
+  width: 100%;
+}
+
+.cz-ctao-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.cz-ctao-steps li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.cz-ctao-steps b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(111, 168, 255, 0.2);
+  color: #cfe2ff;
+  font: 600 12px var(--mono);
+}

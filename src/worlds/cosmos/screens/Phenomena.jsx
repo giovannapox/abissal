@@ -306,11 +306,29 @@ function MoonPhases() {
 }
 
 /* ---------- Eclipses ---------- */
-function Eclipse() {
+// Área em comum entre dois círculos de raios r1 e r2 com centros a uma distância d.
+function overlap(r1, r2, d) {
+  if (d >= r1 + r2) return 0
+  if (d <= Math.abs(r1 - r2)) return Math.PI * Math.min(r1, r2) ** 2
+  const a = Math.acos((d * d + r1 * r1 - r2 * r2) / (2 * d * r1))
+  const b = Math.acos((d * d + r2 * r2 - r1 * r1) / (2 * d * r2))
+  return r1 * r1 * (a - Math.sin(2 * a) / 2) + r2 * r2 * (b - Math.sin(2 * b) / 2)
+}
+
+const SOLAR_KINDS = [
+  { id: 'total', label: 'Total', moon: 51, text: 'A Lua está mais perto da Terra e parece um pouquinho maior que o Sol. Ela cobre tudo: por alguns minutos o dia vira noite, a temperatura cai e aparece a coroa, a atmosfera do Sol.' },
+  { id: 'anular', label: 'Anular', moon: 43, text: 'A órbita da Lua não é um círculo perfeito. Quando o eclipse acontece com ela mais longe, parece menor que o Sol e sobra um anel de fogo em volta. O Nordeste do Brasil viu um em outubro de 2023.' },
+]
+
+function SolarEclipse() {
   const [x, setX] = useState(-1.4)
-  const dist = Math.abs(x)
-  const cover = Math.max(0, Math.min(1, 1 - dist / 2))
-  const total = dist < 0.04
+  const [k, setK] = useState(0)
+  const kind = SOLAR_KINDS[k]
+  const d = Math.abs(x) * 50
+  const cover = overlap(50, kind.moon, d) / (Math.PI * 2500)
+  const total = kind.id === 'total' && d < 1.5
+  const ring = kind.id === 'anular' && d < 3
+  const stage = cover === 0 ? 'Sem eclipse' : total ? 'Total' : ring ? 'Anel de fogo' : `Parcial · ${nf(cover * 100, 0)}% coberto`
   return (
     <div className="cz-eclipse" style={{ '--dark': total ? 0.92 : cover * cover * 0.7 }}>
       <svg viewBox="-160 -110 320 220" role="img" aria-label="A Lua passando na frente do Sol">
@@ -321,22 +339,110 @@ function Eclipse() {
           ))}
           <circle r="66" fill="#fff" opacity=".22" />
         </g>
-        <circle r="50" fill="#ffd27a" />
-        <motion.circle r="50.5" fill="#05040c" animate={{ cx: x * 50 }} transition={{ duration: 0.15 }} />
-        {total && (
-          <>
-            <circle cx="36" cy="-34" r="3" fill="#fff" className="cz-diamond" />
-            <text y="98" textAnchor="middle" className="cz-sp-tick">TOTALIDADE: DÁ PARA VER ESTRELAS DE DIA</text>
-          </>
-        )}
+        <circle r="50" fill="#ffd27a" className={ring ? 'cz-ring-fire' : undefined} />
+        <motion.circle r={kind.moon} fill="#05040c" animate={{ cx: x * 50, r: kind.moon }} transition={{ duration: 0.15 }} />
+        {total && <circle cx="36" cy="-34" r="3" fill="#fff" className="cz-diamond" />}
+        <text y="100" textAnchor="middle" className="cz-sp-tick">
+          {total ? 'TOTALIDADE: DÁ PARA VER ESTRELAS DE DIA' : ring ? 'O ANEL DE FOGO' : ''}
+        </text>
       </svg>
+      <div className="cz-chips" role="group" aria-label="Tipo de eclipse solar">
+        {SOLAR_KINDS.map((s, i) => (
+          <button key={s.id} className={i === k ? 'is-on' : ''} onClick={() => setK(i)}>
+            {s.label}
+          </button>
+        ))}
+      </div>
       <div className="cz-field">
         <label htmlFor="cz-ec-x">
           <span>Mova a Lua</span>
-          <strong>{total ? 'Total' : `${nf(cover * 100, 0)}% coberto`}</strong>
+          <strong>{stage}</strong>
         </label>
         <input id="cz-ec-x" type="range" min="-2.2" max="2.2" step="0.01" value={x} onChange={(e) => setX(+e.target.value)} />
       </div>
+      <p className="cz-sky-note">{kind.text}</p>
+      <p className="cz-sky-note">
+        <b>Nunca olhe para o Sol sem óculos próprios para eclipse,</b> nem na fase parcial. Óculos escuros comuns não protegem.
+      </p>
+    </div>
+  )
+}
+
+const UMBRA = 70
+const PENUMBRA = 130
+const MOON = 26
+
+function LunarEclipse() {
+  const [x, setX] = useState(-1.9)
+  const d = Math.hypot(x * 100, 8)
+  const inPen = overlap(MOON, PENUMBRA, d) / (Math.PI * MOON * MOON)
+  const inUmbra = overlap(MOON, UMBRA, d) / (Math.PI * MOON * MOON)
+  const stage = inPen === 0 ? 'Sem eclipse' : inUmbra === 0 ? 'Penumbral' : inUmbra < 0.999 ? `Parcial · ${nf(inUmbra * 100, 0)}% na sombra` : 'Total: Lua de sangue'
+  const text =
+    inPen === 0
+      ? 'Lua cheia comum: a luz do Sol bate nela sem nada no caminho.'
+      : inUmbra === 0
+        ? 'A Lua entrou na penumbra, a sombra fraca da Terra. Ela escurece só um pouco: muita gente nem percebe.'
+        : inUmbra < 0.999
+          ? 'Uma parte da Lua já está na umbra, a sombra escura do meio. Parece que alguém deu uma mordida nela.'
+          : 'A Lua inteira está na umbra, mas não some: fica vermelha. É a luz de todos os nasceres e pores do sol da Terra, desviada pela nossa atmosfera até ela.'
+  return (
+    <div className="cz-eclipse">
+      <svg viewBox="-220 -110 440 220" role="img" aria-label="A Lua atravessando a sombra da Terra">
+        <defs>
+          <radialGradient id="cz-pen">
+            <stop offset={UMBRA / PENUMBRA} stopColor="#000" stopOpacity=".45" />
+            <stop offset="1" stopColor="#000" stopOpacity=".05" />
+          </radialGradient>
+          <clipPath id="cz-moon-clip">
+            <motion.circle r={MOON} cy="8" animate={{ cx: x * 100 }} transition={{ duration: 0.15 }} />
+          </clipPath>
+        </defs>
+        <rect x="-220" y="-110" width="440" height="220" fill="#05040f" />
+        <circle r={PENUMBRA} fill="none" stroke="rgba(255,255,255,.18)" strokeDasharray="3 5" />
+        <circle r={UMBRA} fill="none" stroke="rgba(255,140,90,.35)" strokeDasharray="3 5" />
+        <text y={-PENUMBRA - 6} textAnchor="middle" className="cz-sp-tick">PENUMBRA</text>
+        <text y={-UMBRA - 6} textAnchor="middle" className="cz-sp-tick">UMBRA</text>
+        <motion.circle r={MOON} cy="8" fill="#ece6d2" animate={{ cx: x * 100 }} transition={{ duration: 0.15 }} />
+        <g clipPath="url(#cz-moon-clip)">
+          <circle r={PENUMBRA} fill="url(#cz-pen)" />
+          <circle r={UMBRA} fill="#8a2c12" opacity=".92" />
+          <circle r={UMBRA} fill="#000" opacity={0.25 + 0.2 * (1 - inUmbra)} />
+        </g>
+        <text y="100" textAnchor="middle" className="cz-sp-tick">SOMBRA DA TERRA VISTA DE FRENTE</text>
+      </svg>
+      <div className="cz-field">
+        <label htmlFor="cz-lun-x">
+          <span>Mova a Lua</span>
+          <strong>{stage}</strong>
+        </label>
+        <input id="cz-lun-x" type="range" min="-2.1" max="2.1" step="0.01" value={x} onChange={(e) => setX(+e.target.value)} />
+      </div>
+      <p className="cz-sky-note">{text}</p>
+      <p className="cz-sky-note">
+        <b>Esse pode olhar à vontade.</b> E dá para ver de toda a metade da Terra onde é noite naquela hora.
+      </p>
+    </div>
+  )
+}
+
+function Eclipses() {
+  const [tab, setTab] = useState('solar')
+  return (
+    <div className="cz-eclipses">
+      <div className="cz-chips cz-eclipse-tabs" role="tablist">
+        <button role="tab" aria-selected={tab === 'solar'} className={tab === 'solar' ? 'is-on' : ''} onClick={() => setTab('solar')}>
+          ☀ Eclipse solar · a Lua tapa o Sol
+        </button>
+        <button role="tab" aria-selected={tab === 'lunar'} className={tab === 'lunar' ? 'is-on' : ''} onClick={() => setTab('lunar')}>
+          ☾ Eclipse lunar · a Terra faz sombra na Lua
+        </button>
+      </div>
+      <AnimatePresence mode="wait">
+        <motion.div key={tab} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease: EASE }}>
+          {tab === 'solar' ? <SolarEclipse /> : <LunarEclipse />}
+        </motion.div>
+      </AnimatePresence>
     </div>
   )
 }
@@ -436,15 +542,19 @@ export default function Phenomena() {
         text="O Sol é cerca de 400 vezes maior que a Lua e está cerca de 400 vezes mais longe. Por isso os dois parecem do mesmo tamanho no céu, e a Lua consegue cobrir o Sol certinho."
       >
         <div className="cz-eclipse-row">
-          <Eclipse />
+          <Eclipses />
           <div className="cz-grid-cards is-stack">
             <article className="cz-info-card">
               <h3>Por que não todo mês?</h3>
-              <p>A órbita da Lua é inclinada uns 5° em relação à da Terra. Na maioria das luas novas, ela passa um pouco acima ou abaixo do Sol.</p>
+              <p>A órbita da Lua é inclinada uns 5° em relação à da Terra. Na maioria das luas novas e cheias, ela passa um pouco acima ou abaixo do alinhamento perfeito.</p>
             </article>
             <article className="cz-info-card">
-              <h3>Eclipse lunar: a Lua de sangue</h3>
-              <p>Quando a Terra fica entre o Sol e a Lua, a Lua fica vermelha. É a luz de todos os nasceres e pores do sol da Terra, filtrada pela nossa atmosfera, chegando até ela.</p>
+              <h3>Qual é mais fácil de ver?</h3>
+              <p>O lunar: aparece para toda a metade da Terra onde é noite. O solar total só é visto numa faixa estreita, de umas centenas de km, e cada lugar espera em média uns 375 anos por um.</p>
+            </article>
+            <article className="cz-info-card">
+              <h3>Sempre em dupla</h3>
+              <p>Eclipses costumam vir em pares: um solar e um lunar com duas semanas de diferença, quando o Sol, a Terra e a Lua passam pelo mesmo alinhamento.</p>
             </article>
           </div>
         </div>

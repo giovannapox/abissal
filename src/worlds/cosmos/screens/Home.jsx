@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { motion, useTransform } from 'framer-motion'
 import { bodies, EARTH_G } from '../data/bodies'
-import { formatKm, nf } from '../utils/format'
+import { nf } from '../utils/format'
 import Planet from '../components/Planet'
+import Catalog from '../components/Catalog'
 import SplitText from '../../../core/components/SplitText'
 import Counter from '../../../core/components/Counter'
 import { usePointerParallax } from '../../../core/hooks/usePointer'
@@ -18,7 +19,7 @@ const STATS = [
 // Quanto uma pessoa "pesaria" em cada astro: a massa é a mesma, a força da gravidade muda.
 function Scale() {
   const [kg, setKg] = useState(60)
-  const places = bodies.filter((b) => b.id !== 'sol' && !b.dwarf && !b.parent)
+  const places = bodies.filter((b) => b.id !== 'sol' && !b.dwarf && !b.parent && !b.star)
   const sun = bodies.find((b) => b.id === 'sol')
   const max = Math.max(...places.map((b) => b.gravity))
 
@@ -77,7 +78,6 @@ export default function Home({ navigate }) {
   const py = useTransform(pointer.y, (v) => v * -20)
   const mx = useTransform(pointer.x, (v) => v * 40)
   const my = useTransform(pointer.y, (v) => v * 30)
-  const featured = bodies.filter((b) => b.id !== 'terra' && !b.parent)
 
   return (
     <main className="cz-home">
@@ -143,27 +143,7 @@ export default function Home({ navigate }) {
           <span className="cz-eyebrow">Astros</span>
           <h2>Escolha um destino</h2>
         </div>
-        <div className="cz-cards">
-          {featured.map((b, i) => (
-            <motion.button
-              key={b.id}
-              className="cz-card"
-              style={{ '--accent': b.accent }}
-              onClick={() => navigate(`astro/${b.id}`)}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ delay: (i % 5) * 0.07, duration: 0.7, ease: EASE }}
-            >
-              <span className="cz-card-art">
-                <Planet id={b.id} />
-              </span>
-              <strong>{b.name}</strong>
-              <small>{b.kind}</small>
-              <span className="cz-card-distance">{formatKm(b.fromEarthKm)}</span>
-            </motion.button>
-          ))}
-        </div>
+        <Catalog navigate={navigate} />
       </section>
 
       <Scale />

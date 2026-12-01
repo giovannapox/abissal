@@ -105,10 +105,12 @@ function Lab({ body }) {
 }
 
 function SizeCompare({ body }) {
-  const earth = findBody('terra')
+  // Estrelas se comparam com o Sol; o resto, com a Terra.
+  const earth = findBody(body.star ? 'sol' : 'terra')
   const big = Math.max(body.radiusKm, earth.radiusKm)
   const r = (km) => Math.max(1.5, (km / big) * 120)
   const ratio = body.radiusKm / earth.radiusKm
+  const ref = body.star ? ['Sol', 'Sóis', 'que o Sol'] : ['Terra', 'Terras', 'que a Terra']
   if (body.id === 'terra') return null
   return (
     <section className="cz-section cz-size">
@@ -116,8 +118,8 @@ function SizeCompare({ body }) {
         <span className="cz-eyebrow">Tamanho</span>
         <h2>
           {ratio >= 1
-            ? `Cabe ${nf(ratio, ratio < 10 ? 1 : 0)} Terra${ratio >= 2 ? 's' : ''} de ponta a ponta`
-            : `${nf(1 / ratio, 1)} vezes menor que a Terra`}
+            ? `Cabem ${nf(ratio, ratio < 10 ? 1 : 0)} ${ratio >= 2 ? ref[1] : ref[0]} de ponta a ponta`
+            : `${nf(1 / ratio, 1)} vezes menor ${ref[2]}`}
         </h2>
       </div>
       <div className="cz-size-stage">
@@ -191,21 +193,31 @@ export default function Body({ body, navigate }) {
   const prev = bodies[(i - 1 + bodies.length) % bodies.length]
   const next = bodies[(i + 1) % bodies.length]
 
-  const stats = [
+  const times = (v) => (v >= 1000 ? nf(v) : nf(v, v < 1 ? (v < 0.01 ? 4 : 2) : v < 10 ? 2 : 0))
+  const stats = body.star
+    ? [
+        { label: 'Diâmetro', value: body.radiusKm * 2, unit: 'km' },
+        { label: 'Largura', text: `${times(body.radiusSun)} × o Sol` },
+        { label: 'Massa', text: `${times(body.massSun)} × o Sol` },
+        { label: 'Brilho', text: `${times(body.lumSun)} × o Sol` },
+        { label: 'Temperatura', text: body.temp },
+        { label: 'Constelação', text: body.constellation },
+      ]
+    : [
     { label: 'Diâmetro', value: body.radiusKm * 2, unit: 'km' },
     { label: 'Gravidade', value: body.gravity, unit: 'm/s²', decimals: body.gravity < 10 ? 2 : 1 },
     { label: 'Luas conhecidas', value: body.moons, unit: '' },
     { label: 'Dia', text: body.dayLabel },
     { label: 'Ano', text: body.yearLabel },
     { label: 'Temperatura', text: body.temp },
-  ]
+      ]
 
   return (
     <main className="cz-body" style={{ '--accent': body.accent }}>
       <section className="cz-body-hero">
         <div className="cz-body-text">
           <motion.span className="cz-eyebrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
-            {body.kind}
+            {body.type || body.kind}
           </motion.span>
           <h1 className="cz-display cz-body-name">
             <SplitText text={body.name} delay={0.3} />
@@ -302,8 +314,8 @@ export default function Body({ body, navigate }) {
         </section>
       )}
 
-      <Moons body={body} navigate={navigate} />
-      <Lab key={body.id} body={body} />
+      {!body.star && <Moons body={body} navigate={navigate} />}
+      {!body.star && <Lab key={body.id} body={body} />}
       <SizeCompare body={body} />
 
       <section className="cz-section">

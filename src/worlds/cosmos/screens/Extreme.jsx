@@ -159,6 +159,14 @@ function Falling() {
 }
 
 /* ---------- Raios cósmicos: chuveiro de partículas ---------- */
+// eV = elétron-volt, a unidade de energia das partículas. max, life e spread controlam o tamanho do chuveiro na simulação.
+const ENERGIES = [
+  { id: 'baixa', label: 'Baixa', ev: '1 bilhão de eV', from: 'Do Sol, principalmente.', ground: 'Quase nada. O chuveiro se apaga lá no alto e, no máximo, um múon chega ao chão.', often: 'Milhares por metro quadrado, a cada segundo', max: 14, life: 0.3, spread: 0.8 },
+  { id: 'media', label: 'Média', ev: '1 trilhão de eV', from: 'De restos de supernovas na nossa galáxia.', ground: 'Algumas dezenas de partículas, quase só múons.', often: 'Cerca de uma por metro quadrado, a cada segundo', max: 90, life: 0.65, spread: 0.9 },
+  { id: 'alta', label: 'Alta', ev: '1 quatrilhão de eV', from: 'Dos aceleradores naturais mais fortes da Via Láctea.', ground: 'Cerca de 1 milhão de partículas, espalhadas por uma área de alguns campos de futebol.', often: 'Uma por metro quadrado, por ano', max: 450, life: 1.15, spread: 1 },
+  { id: 'extrema', label: 'Extrema', ev: '100 quintilhões de eV', from: 'De fora da Via Láctea, talvez de buracos negros gigantes. Ninguém sabe ao certo.', ground: 'Dezenas de bilhões de partículas, cobrindo mais de 20 km² de chão.', often: 'Menos de uma por km², a cada século', max: 1400, life: 1.8, spread: 1.25 },
+]
+
 function AirShower({ energy }) {
   const ref = useRef(null)
   const fire = useRef(null)
@@ -183,11 +191,12 @@ function AirShower({ energy }) {
     resize()
     window.addEventListener('resize', resize)
 
-    fire.current = (e) => {
-      const x = w * (0.35 + Math.random() * 0.3)
-      const ang = (Math.random() - 0.5) * 0.4
-      parts = [{ x, y: -10, vx: Math.sin(ang) * 3.2, vy: Math.cos(ang) * 3.2, kind: 'p', split: h * 0.18, life: 999 }]
-      fire.max = 120 + e * 9
+    let cfg = ENERGIES[2]
+    fire.current = (lv) => {
+      cfg = lv
+      const x = w * (0.4 + Math.random() * 0.2)
+      const ang = (Math.random() - 0.5) * 0.3
+      parts = [{ x, y: -10, vx: Math.sin(ang) * 3.2, vy: Math.cos(ang) * 3.2, kind: 'p', split: h * 0.14, life: 999 }]
     }
 
     const COLORS = { p: '255,240,190', e: '120,200,255', g: '200,170,255', m: '255,120,140' }
@@ -220,14 +229,15 @@ function AirShower({ energy }) {
           }
           continue
         }
-        if (p.y > p.split && p.kind !== 'm' && parts.length + next.length < fire.max) {
+        if (p.y > p.split && p.kind !== 'm' && parts.length + next.length < cfg.max) {
           const n = 2 + (Math.random() < 0.5 ? 1 : 0)
           for (let k = 0; k < n; k++) {
-            const spread = (Math.random() - 0.5) * 0.9
+            const spread = (Math.random() - 0.5) * 0.9 * cfg.spread
             const sp = Math.hypot(p.vx, p.vy) * (0.92 + Math.random() * 0.1)
             const a = Math.atan2(p.vx, p.vy) + spread
             const r = Math.random()
-            const kind = r < 0.15 ? 'm' : r < 0.6 ? 'e' : 'g'
+            // Na energia baixa quase não sobram múons: o chuveiro morre no alto.
+            const kind = r < (cfg.id === 'baixa' ? 0.04 : 0.15) ? 'm' : r < 0.6 ? 'e' : 'g'
             next.push({
               x: p.x,
               y: p.y,
@@ -235,7 +245,7 @@ function AirShower({ energy }) {
               vy: Math.cos(a) * sp,
               kind,
               split: p.y + h * (0.06 + Math.random() * 0.08),
-              life: kind === 'm' ? 999 : 40 + Math.random() * 90,
+              life: kind === 'm' ? 999 : (40 + Math.random() * 90) * cfg.life,
             })
           }
           continue
@@ -251,13 +261,16 @@ function AirShower({ energy }) {
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
-    const t = setTimeout(() => fire.current(10), 600)
     return () => {
       cancelAnimationFrame(raf)
-      clearTimeout(t)
       window.removeEventListener('resize', resize)
     }
   }, [])
+
+  // Trocar a energia já dispara um raio cósmico novo, para ver a diferença na hora.
+  useEffect(() => {
+    fire.current?.(energy)
+  }, [energy])
 
   return (
     <div className="cz-shower">
@@ -429,7 +442,18 @@ function Cherenkov() {
 }
 
 /* ---------- Telescópio Cherenkov no Atacama ---------- */
-const SCOPES = [120, 210, 300, 390, 480, 570, 660]
+const SCOPES = [110, 200, 290, 380, 470, 560, 650]
+// Onde o raio gama vira chuveiro (topo do cone de luz) e onde a luz chega ao chão.
+const APEX = [380, 120]
+const POOL = [240, 520]
+const GROUND = 312
+
+const STEPS = [
+  { at: 0, text: 'Um raio gama chega do espaço e bate no ar, a uns 20 km de altura' },
+  { at: 0.8, text: 'Vira um chuveiro de partículas mais rápidas que a luz no ar' },
+  { at: 1.5, text: 'Elas soltam um clarão azul de luz Cherenkov, que dura bilionésimos de segundo' },
+  { at: 2.3, text: 'Os telescópios dentro da poça de luz captam o clarão ao mesmo tempo' },
+]
 
 function CtaoScene() {
   const [shot, setShot] = useState(0)
@@ -437,85 +461,97 @@ function CtaoScene() {
     const t = setTimeout(() => setShot(1), 900)
     return () => clearTimeout(t)
   }, [])
+  const lit = (x) => x > POOL[0] && x < POOL[1]
   return (
     <div className="cz-ctao">
-      <svg viewBox="0 0 780 360" role="img" aria-label="Um raio gama cria um clarão azul na atmosfera e os telescópios no chão o captam">
-        <defs>
-          <linearGradient id="cz-ctao-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#05041a" />
-            <stop offset="1" stopColor="#1a1440" />
-          </linearGradient>
-          <linearGradient id="cz-ctao-cone" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#6fa8ff" stopOpacity="0" />
-            <stop offset="1" stopColor="#6fa8ff" stopOpacity=".55" />
-          </linearGradient>
-        </defs>
-        <rect width="780" height="360" fill="url(#cz-ctao-sky)" />
-        {Array.from({ length: 60 }, (_, i) => (
-          <circle key={i} cx={(i * 137) % 780} cy={(i * 59) % 220} r={i % 7 === 0 ? 1.4 : 0.7} fill="#fff" opacity={0.3 + (i % 5) * 0.12} />
-        ))}
-        <path d="M0,320 L90,300 L170,312 L260,296 L380,308 L470,294 L590,306 L700,292 L780,304 L780,360 L0,360 Z" fill="#3a2418" />
-        <path d="M0,330 L780,330 L780,360 L0,360 Z" fill="#2a1a12" />
-        <text x="16" y="350" className="cz-sp-tick">DESERTO DO ATACAMA · CHILE</text>
+      <div className="cz-ctao-stage">
+        <svg viewBox="0 0 760 340" role="img" aria-label="Um raio gama cria um clarão azul na atmosfera e os telescópios no chão o captam">
+          <defs>
+            <linearGradient id="cz-ctao-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#05041a" />
+              <stop offset="1" stopColor="#1a1440" />
+            </linearGradient>
+            <linearGradient id="cz-ctao-cone" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#8fb8ff" stopOpacity=".15" />
+              <stop offset="1" stopColor="#8fb8ff" stopOpacity=".75" />
+            </linearGradient>
+            <filter id="cz-ctao-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="6" />
+            </filter>
+          </defs>
+          <rect width="760" height="340" fill="url(#cz-ctao-sky)" />
+          {Array.from({ length: 60 }, (_, i) => (
+            <circle key={i} cx={(i * 137) % 760} cy={(i * 59) % 230} r={i % 7 === 0 ? 1.4 : 0.7} fill="#fff" opacity={0.3 + (i % 5) * 0.12} />
+          ))}
+          <path d="M0,300 L90,288 L170,298 L260,284 L380,296 L470,282 L590,294 L700,280 L760,290 L760,340 L0,340 Z" fill="#3a2418" />
+          <rect y="318" width="760" height="22" fill="#2a1a12" />
+          <text x="14" y="333" className="cz-sp-tick">DESERTO DO ATACAMA · CHILE</text>
 
-        <AnimatePresence mode="wait">
-          {shot > 0 && (
-            <motion.g key={shot} initial="a" animate="b">
-              {/* Raio gama chegando */}
-              <motion.line x1="430" y1="-10" x2="395" y2="110" stroke="#ffe27a" strokeWidth="2.5" variants={{ a: { pathLength: 0, opacity: 1 }, b: { pathLength: 1, opacity: [1, 1, 0.3] } }} transition={{ duration: 0.7 }} />
-              {/* Cascata */}
-              {[-60, -35, -15, 0, 15, 35, 60].map((dx, i) => (
-                <motion.line
-                  key={dx}
-                  x1="395"
-                  y1="110"
-                  x2={395 + dx * 0.9 - 12}
-                  y2={190 + (i % 2) * 14}
-                  stroke="#9fd0ff"
-                  strokeWidth="1.2"
-                  variants={{ a: { pathLength: 0, opacity: 0 }, b: { pathLength: 1, opacity: [0, 1, 0] } }}
-                  transition={{ delay: 0.7, duration: 1.1 }}
-                />
-              ))}
-              {/* Clarão de luz Cherenkov: uma poça de luz de ~250 m no chão */}
-              <motion.path
-                d="M385,130 L250,320 L540,320 Z"
-                fill="url(#cz-ctao-cone)"
-                variants={{ a: { opacity: 0, scaleY: 0 }, b: { opacity: [0, 1, 0], scaleY: 1 } }}
-                style={{ originX: '385px', originY: '130px' }}
-                transition={{ delay: 1.1, duration: 1.6, times: [0, 0.3, 1] }}
-              />
-              <motion.ellipse cx="395" cy="318" rx="150" ry="9" fill="#6fa8ff" variants={{ a: { opacity: 0 }, b: { opacity: [0, 0.7, 0] } }} transition={{ delay: 1.4, duration: 1.4 }} />
-              <motion.text x="560" y="150" className="cz-ctao-caption" variants={{ a: { opacity: 0 }, b: { opacity: [0, 1, 1, 0] } }} transition={{ delay: 1.5, duration: 3.2, times: [0, 0.15, 0.8, 1] }}>
-                clarão de bilionésimos de segundo
-              </motion.text>
-            </motion.g>
-          )}
-        </AnimatePresence>
+          <AnimatePresence>
+            {shot > 0 && (
+              <motion.g key={shot} initial="a" animate="b" exit={{ opacity: 0 }}>
+                {/* Raio gama chegando */}
+                <motion.line x1="420" y1="-10" x2={APEX[0]} y2={APEX[1]} stroke="#ffe27a" strokeWidth="3" strokeLinecap="round" variants={{ a: { pathLength: 0, opacity: 1 }, b: { pathLength: 1, opacity: [1, 1, 0] } }} transition={{ duration: 0.8, opacity: { duration: 2.4, times: [0, 0.6, 1] } }} />
+                {/* Cascata de partículas */}
+                {[-70, -45, -22, 0, 22, 45, 70].map((dx, i) => (
+                  <motion.line
+                    key={dx}
+                    x1={APEX[0]}
+                    y1={APEX[1]}
+                    x2={APEX[0] + dx}
+                    y2={210 + (i % 2) * 16}
+                    stroke="#9fd0ff"
+                    strokeWidth="1.4"
+                    variants={{ a: { pathLength: 0, opacity: 0 }, b: { pathLength: 1, opacity: [0, 1, 0] } }}
+                    transition={{ delay: 0.8, duration: 1.4 }}
+                  />
+                ))}
+                {/* Clarão: um cone de luz que forma uma poça de ~250 m no chão */}
+                <motion.g variants={{ a: { opacity: 0 }, b: { opacity: [0, 1, 1, 0.25] } }} transition={{ delay: 1.5, duration: 2.6, times: [0, 0.15, 0.6, 1] }}>
+                  <path d={`M${APEX[0]},${APEX[1]} L${POOL[0]},${GROUND} L${POOL[1]},${GROUND} Z`} fill="url(#cz-ctao-cone)" />
+                  <path d={`M${APEX[0]},${APEX[1]} L${POOL[0]},${GROUND} L${POOL[1]},${GROUND} Z`} fill="#6fa8ff" opacity=".35" filter="url(#cz-ctao-glow)" />
+                  <ellipse cx={(POOL[0] + POOL[1]) / 2} cy={GROUND} rx={(POOL[1] - POOL[0]) / 2} ry="10" fill="#9fc4ff" opacity=".8" filter="url(#cz-ctao-glow)" />
+                </motion.g>
+                <motion.text x={(POOL[0] + POOL[1]) / 2} y={GROUND - 22} textAnchor="middle" className="cz-ctao-caption" variants={{ a: { opacity: 0 }, b: { opacity: [0, 1, 1, 0] } }} transition={{ delay: 1.9, duration: 3, times: [0, 0.15, 0.8, 1] }}>
+                  poça de luz de ~250 m
+                </motion.text>
+              </motion.g>
+            )}
+          </AnimatePresence>
 
-        {SCOPES.map((x, i) => {
-          const lit = shot > 0 && x > 250 && x < 540
-          return (
-            <g key={x} transform={`translate(${x} ${300 + (i % 2) * 6})`}>
-              <line y1="0" y2="22" stroke="#9a92b8" strokeWidth="3" />
-              <g transform="rotate(-12)">
+          {SCOPES.map((x, i) => (
+            <g key={x} transform={`translate(${x} ${292 + (i % 2) * 6})`}>
+              <line y1="0" y2="20" stroke="#9a92b8" strokeWidth="3" />
+              <g transform="rotate(-10)">
                 <path d={i % 3 === 0 ? 'M-24,-6 Q0,10 24,-6' : 'M-16,-4 Q0,7 16,-4'} fill="none" stroke="#cfc8ea" strokeWidth="4" />
-                <motion.circle
-                  key={`${shot}-${x}`}
-                  cy="-2"
-                  r={i % 3 === 0 ? 6 : 4}
-                  fill="#6fa8ff"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: lit ? [0, 1, 0] : 0 }}
-                  transition={{ delay: 1.5 + i * 0.03, duration: 1 }}
-                />
+                {shot > 0 && lit(x) && (
+                  <motion.circle
+                    key={`${shot}-${x}`}
+                    cy="-2"
+                    r={i % 3 === 0 ? 7 : 5}
+                    fill="#9fc4ff"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: [0, 1, 0] }}
+                    transition={{ delay: 2.3 + i * 0.03, duration: 1.2 }}
+                  />
+                )}
               </g>
             </g>
-          )
-        })}
-      </svg>
+          ))}
+        </svg>
+      </div>
+
+      <ol className="cz-ctao-steps" key={shot}>
+        {STEPS.map((s, i) => (
+          <motion.li key={i} initial={{ opacity: 0.25 }} animate={{ opacity: shot > 0 ? 1 : 0.25 }} transition={{ delay: s.at + 0.2, duration: 0.5 }}>
+            <b>{i + 1}</b>
+            {s.text}
+          </motion.li>
+        ))}
+      </ol>
+
       <button className="cz-btn cz-btn-primary cz-btn-small" onClick={() => setShot((s) => s + 1)}>
-        ✦ Captar um raio gama
+        ✦ Captar outro raio gama
       </button>
     </div>
   )
@@ -560,7 +596,7 @@ const Kilonova = () => (
 )
 
 export default function Extreme() {
-  const [energy, setEnergy] = useState(10)
+  const [energy, setEnergy] = useState(ENERGIES[2])
   return (
     <main className="cz-page">
       <header className="cz-page-head cz-extreme-head">
@@ -630,14 +666,43 @@ export default function Extreme() {
         title="Uma chuva invisível que cai agora sobre você"
         text="Raios cósmicos são partículas, quase todas prótons, vindas do Sol, de explosões de estrelas e de lugares que ainda não sabemos. Ao bater no topo da atmosfera, cada uma vira uma cascata de bilhões de partículas: um chuveiro."
       >
-        <div className="cz-field cz-shower-energy">
-          <label htmlFor="cz-energy">
-            <span>Energia da partícula</span>
-            <strong>{energy < 8 ? 'baixa' : energy < 16 ? 'alta' : 'extrema'}</strong>
-          </label>
-          <input id="cz-energy" type="range" min="2" max="22" value={energy} onChange={(e) => setEnergy(+e.target.value)} />
+        <div className="cz-energy" role="group" aria-label="Energia da partícula">
+          <span className="cz-eyebrow">Energia da partícula que chega do espaço</span>
+          <div className="cz-chips">
+            {ENERGIES.map((e) => (
+              <button key={e.id} className={energy.id === e.id ? 'is-on' : ''} onClick={() => setEnergy(e)}>
+                {e.label} <small>{e.ev}</small>
+              </button>
+            ))}
+          </div>
         </div>
-        <AirShower energy={energy} />
+        <div className="cz-shower-row">
+          <AirShower energy={energy} />
+          <AnimatePresence mode="wait">
+            <motion.dl key={energy.id} className="cz-energy-read" initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3, ease: EASE }}>
+              <div>
+                <dt>Energia</dt>
+                <dd className="is-big">{energy.ev}</dd>
+              </div>
+              <div>
+                <dt>De onde vem</dt>
+                <dd>{energy.from}</dd>
+              </div>
+              <div>
+                <dt>O que chega ao chão</dt>
+                <dd>{energy.ground}</dd>
+              </div>
+              <div>
+                <dt>Com que frequência chega</dt>
+                <dd>{energy.often}</dd>
+              </div>
+            </motion.dl>
+          </AnimatePresence>
+        </div>
+        <p className="cz-sky-note cz-energy-note">
+          Quanto mais energia, mais vezes a partícula se divide no caminho e mais fundo o chuveiro chega na atmosfera. Por isso os
+          raros raios cósmicos de energia extrema só são estudados com detectores espalhados por milhares de km².
+        </p>
         <Cards
           items={[
             { tag: '1912', title: 'Descoberta num balão', text: 'Victor Hess subiu de balão a 5 km de altura e viu que a radiação aumentava com a altitude: ela vinha do espaço. Ganhou o Nobel em 1936.' },

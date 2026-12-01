@@ -92,17 +92,42 @@ export default function Scale() {
     return () => ro.disconnect()
   }, [])
 
-  const go = (target, duration = 1.4) => {
+  const [playing, setPlaying] = useState(false)
+  const timer = useRef(0)
+
+  const stopAll = () => {
     anim.current?.stop()
+    clearTimeout(timer.current)
+    setPlaying(false)
+  }
+
+  const go = (target, duration = 2.6) => {
+    stopAll()
     const to = Math.min(Math.max(target, 0), LINEUP.length - 1)
     anim.current = animate(tRef.current, to, { duration, ease: [0.65, 0, 0.35, 1], onUpdate: setT })
   }
 
+  // Ver tudo: vai de astro em astro e para um pouco em cada um, para dar tempo de ler.
   const playAll = () => {
-    anim.current?.stop()
-    const from = tRef.current >= LINEUP.length - 1.01 ? 0 : tRef.current
-    setT(from)
-    anim.current = animate(from, LINEUP.length - 1, { duration: (LINEUP.length - 1 - from) * 1.6, ease: 'linear', onUpdate: setT })
+    if (playing) return stopAll()
+    stopAll()
+    setPlaying(true)
+    const last = LINEUP.length - 1
+    let i = tRef.current >= last - 0.01 ? 0 : Math.floor(tRef.current)
+    if (i === 0) setT(0)
+    const step = () => {
+      if (i >= last) return setPlaying(false)
+      i++
+      anim.current = animate(tRef.current, i, {
+        duration: 2.6,
+        ease: [0.65, 0, 0.35, 1],
+        onUpdate: setT,
+        onComplete: () => {
+          timer.current = setTimeout(step, 1600)
+        },
+      })
+    }
+    timer.current = setTimeout(step, 600)
   }
 
   // Rolar o mouse sobre o palco dá zoom: para baixo, coisas maiores.
@@ -111,13 +136,21 @@ export default function Scale() {
     const onWheel = (e) => {
       e.preventDefault()
       anim.current?.stop()
-      setT((v) => Math.min(Math.max(v + e.deltaY * 0.0025, 0), LINEUP.length - 1))
+      clearTimeout(timer.current)
+      setPlaying(false)
+      setT((v) => Math.min(Math.max(v + e.deltaY * 0.001, 0), LINEUP.length - 1))
     }
     el.addEventListener('wheel', onWheel, { passive: false })
     return () => el.removeEventListener('wheel', onWheel)
   }, [])
 
-  useEffect(() => () => anim.current?.stop(), [])
+  useEffect(
+    () => () => {
+      anim.current?.stop()
+      clearTimeout(timer.current)
+    },
+    []
+  )
 
   const i = Math.min(Math.floor(t), LINEUP.length - 2)
   const f = t - i
@@ -176,12 +209,12 @@ export default function Scale() {
           <button className="cz-btn cz-btn-ghost cz-btn-small" onClick={() => go(Math.round(t) - 1)} disabled={t <= 0}>
             ← Menor
           </button>
-          <input type="range" min="0" max={LINEUP.length - 1} step="0.001" value={t} aria-label="Zoom" onChange={(e) => { anim.current?.stop(); setT(+e.target.value) }} />
+          <input type="range" min="0" max={LINEUP.length - 1} step="0.001" value={t} aria-label="Zoom" onChange={(e) => { stopAll(); setT(+e.target.value) }} />
           <button className="cz-btn cz-btn-ghost cz-btn-small" onClick={() => go(Math.round(t) + 1)} disabled={t >= LINEUP.length - 1}>
             Maior →
           </button>
           <button className="cz-btn cz-btn-primary cz-btn-small" onClick={playAll}>
-            ▶ Ver tudo
+            {playing ? '❚❚ Pausar' : '▶ Ver tudo'}
           </button>
         </div>
 

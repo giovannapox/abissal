@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useTransform } from 'framer-motion'
-import { bodies } from '../data/bodies'
 import { formatKm } from '../utils/format'
 import Planet from './Planet'
 import Probe from './Probe'
@@ -20,10 +19,6 @@ function LogoMark() {
 }
 
 const Pill = () => <motion.span layoutId="cz-nav-pill" className="cz-nav-pill" transition={{ type: 'spring', stiffness: 300, damping: 30 }} />
-
-// Grupos do menu Astros, nesta ordem.
-const GROUPS = ['Sol e planetas', 'Luas', 'Planetas anões']
-const groupOf = (b) => (b.dwarf || b.id === 'plutao' ? 'Planetas anões' : b.parent || b.id === 'lua' ? 'Luas' : 'Sol e planetas')
 
 // Temas especiais do Cosmos (além do sistema solar e da viagem). `art`: astro desenhado no menu.
 export const TOPICS = [
@@ -139,21 +134,10 @@ export default function Nav({ screen, navigate, logKm }) {
             <span className="cz-nav-label">{l.label}</span>
           </button>
         ))}
-        <Menu
-          label="Astros"
-          wide
-          screen={screen}
-          active={screen.startsWith('astro/')}
-          items={GROUPS.flatMap((g) => bodies.filter((b) => groupOf(b) === g)).map((b) => ({
-            key: b.id,
-            group: groupOf(b),
-            accent: b.accent,
-            art: b.id,
-            title: b.name,
-            sub: b.kind,
-            onClick: () => navigate(`astro/${b.id}`),
-          }))}
-        />
+        <button className={`cz-nav-link ${screen === 'astros' || screen.startsWith('astro/') ? 'is-active' : ''}`} onClick={() => navigate('astros')}>
+          {(screen === 'astros' || screen.startsWith('astro/')) && <Pill />}
+          <span className="cz-nav-label">Astros</span>
+        </button>
         <Menu
           label="Temas"
           screen={screen}
