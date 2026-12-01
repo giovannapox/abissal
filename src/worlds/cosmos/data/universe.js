@@ -1,6 +1,7 @@
 // Cenários do voo pela nave. Cada nível tem a própria escala: `unitLy` diz quantos anos-luz vale 1 unidade da cena.
 // Os pontos são gerados aqui (posições e cores); quem desenha é screens/Flight.jsx.
 import { rng } from '../utils/sky'
+import { NEAR_LEVELS } from './spaceScenes'
 
 function cloud() {
   const pos = []
@@ -36,19 +37,19 @@ function spiral(c, { n, radius, arms, twist, seed, at = [0, 0, 0], tilt = 0, thi
   }
   for (let i = 0; i < n; i++) {
     const u = r()
-    if (u < 0.22) {
+    if (u < 0.12) {
       // Bojo central
       const d = Math.abs(g()) * radius * 0.13
       const a = r() * Math.PI * 2
       const e = g() * 0.6
-      put(Math.cos(a) * d, Math.sin(e) * d * 0.7, Math.sin(a) * d, YELLOW, 0.9)
+      put(Math.cos(a) * d, Math.sin(e) * d * 0.7, Math.sin(a) * d, YELLOW, 0.16)
     } else {
       const d = Math.pow(r(), 0.8) * radius
       const arm = (r() * arms) | 0
       const spread = (g() * 0.35) / (0.4 + d / radius)
       const a = (arm / arms) * Math.PI * 2 + Math.log(1 + d) * twist + spread
       const color = r() < 0.04 ? PINK : d < radius * 0.3 ? YELLOW : r() < 0.6 ? BLUE : WHITE
-      put(Math.cos(a) * d, g() * radius * thick, Math.sin(a) * d, color, 0.55 + r() * 0.5)
+      put(Math.cos(a) * d, g() * radius * thick, Math.sin(a) * d, color, 0.3 + r() * 0.4)
     }
   }
 }
@@ -69,7 +70,7 @@ function elliptical(c, { n, radius, seed, at }) {
     const d = radius * Math.pow(r(), 2.2)
     const th = r() * Math.PI * 2
     const ph = Math.acos(2 * r() - 1)
-    c.add(at[0] + d * Math.sin(ph) * Math.cos(th), at[1] + d * Math.cos(ph) * 0.8, at[2] + d * Math.sin(ph) * Math.sin(th), YELLOW, 0.5 + r() * 0.5)
+    c.add(at[0] + d * Math.sin(ph) * Math.cos(th), at[1] + d * Math.cos(ph) * 0.8, at[2] + d * Math.sin(ph) * Math.sin(th), YELLOW, 0.22 + r() * 0.3)
   }
 }
 
@@ -86,11 +87,11 @@ function viaLactea() {
   blob(far, { n: 4000, radius: 5, seed: 31, at: [110, -90, 60], color: WHITE })
   blob(far, { n: 1800, radius: 3, seed: 32, at: [130, -120, 110], color: WHITE })
   return {
-    layers: [{ ...finish(stars), size: 0.35 }, { ...finish(far), size: 0.6 }],
+    layers: [{ ...finish(stars), size: 0.32 }, { ...finish(far), size: 0.6 }],
     home: [26, 0.1, 0],
     start: { pos: [0, 70, 95], look: [0, 0, 0] },
     targets: [
-      { id: 'sol', name: 'Sol (você está aqui)', at: [26, 0.1, 0], radius: 2, info: 'O Sol fica num braço menor, o Braço de Órion, a uns 26 mil anos-luz do centro. Leva uns 230 milhões de anos para dar uma volta na galáxia.' },
+      { id: 'vizinhanca', name: 'Sol e estrelas vizinhas (nós)', at: [26, 0.1, 0], radius: 2, enter: 'vizinhanca', home: true, info: 'O Sol fica num braço menor, o Braço de Órion, a uns 26 mil anos-luz do centro. Leva uns 230 milhões de anos para dar uma volta na galáxia.' },
       { id: 'centro', name: 'Centro da galáxia', at: [0, 0, 0], radius: 6, info: 'No meio do bojo amarelado está Sagitário A*, um buraco negro de 4 milhões de sóis.' },
       { id: 'grande-nuvem', name: 'Grande Nuvem de Magalhães', at: [110, -90, 60], radius: 12, info: 'Uma galáxia anã que gira em volta da nossa, a uns 160 mil anos-luz. Do Brasil dá para ver a olho nu, longe das cidades.' },
       { id: 'pequena-nuvem', name: 'Pequena Nuvem de Magalhães', at: [130, -120, 110], radius: 8, info: 'A irmã menor, a uns 200 mil anos-luz.' },
@@ -135,7 +136,7 @@ function grupoLocal() {
     home: [2.6, 0, 0],
     start: { pos: [-60, 90, 230], look: [125, 0, 0] },
     targets: [
-      { id: 'mw', name: 'Via Láctea', at: [0, 0, 0], radius: 6, enter: 'via-lactea', info: 'A nossa galáxia, com uns 100 mil anos-luz de largura e algumas centenas de bilhões de estrelas.' },
+      { id: 'mw', name: 'Via Láctea (nós)', at: [0, 0, 0], radius: 6, enter: 'via-lactea', home: true, info: 'A nossa galáxia, com uns 100 mil anos-luz de largura e algumas centenas de bilhões de estrelas.' },
       { id: 'm31', name: 'Andrômeda', at: [250, 20, -40], radius: 12, enter: 'andromeda', info: 'A galáxia grande mais próxima, a 2,5 milhões de anos-luz. Vem na nossa direção e deve se fundir com a Via Láctea daqui a uns 4 a 5 bilhões de anos.' },
       { id: 'm33', name: 'Galáxia do Triângulo', at: [235, -60, 60], radius: 4, info: 'A terceira maior do Grupo Local, a uns 2,7 milhões de anos-luz.' },
     ],
@@ -165,7 +166,7 @@ function virgem() {
     start: { pos: [70, 40, 110], look: [0, 0, 0] },
     targets: [
       { id: 'm87', name: 'M87', at: [0, 0, 0], radius: 8, info: 'A galáxia gigante no centro do aglomerado, onde fica o buraco negro M87*, o da primeira foto.' },
-      { id: 'local', name: 'Nós: Grupo Local', at: [540, 40, 30], radius: 6, enter: 'grupo-local', info: 'O nosso grupo de galáxias, a uns 54 milhões de anos-luz de Virgem. Estamos na periferia, sendo puxados aos poucos para cá.' },
+      { id: 'local', name: 'Grupo Local (nós)', at: [540, 40, 30], radius: 6, enter: 'grupo-local', home: true, info: 'O nosso grupo de galáxias, a uns 54 milhões de anos-luz de Virgem. Estamos na periferia, sendo puxados aos poucos para cá.' },
     ],
   }
 }
@@ -193,7 +194,7 @@ function laniakea() {
       if (d < 4) break
     }
   }
-  for (let i = 0; i < 4000; i++) pts.add(g() * 10, g() * 7, g() * 10, YELLOW, 0.7)
+  for (let i = 0; i < 4000; i++) pts.add(g() * 10, g() * 7, g() * 10, YELLOW, 0.22)
   return {
     layers: [{ ...finish(pts), size: 1.6 }],
     home: [-90, 20, 120],
@@ -247,21 +248,23 @@ function universo() {
     edge: R,
     start: { pos: [0, 380, 900], look: [0, 0, 0] },
     targets: [
-      { id: 'laniakea', name: 'Laniakea (nós)', at: [0, 0, 0], radius: 20, enter: 'laniakea', info: 'O superaglomerado onde moramos: uns 100 mil galáxias, espalhadas por 520 milhões de anos-luz.' },
+      { id: 'laniakea', name: 'Laniakea (nós)', at: [0, 0, 0], radius: 20, enter: 'laniakea', home: true, info: 'O superaglomerado onde moramos: uns 100 mil galáxias, espalhadas por 520 milhões de anos-luz.' },
       { id: 'vazio', name: 'Um vazio', at: voidAt, radius: 40, info: 'Entre os filamentos ficam bolhas quase sem galáxias, com centenas de milhões de anos-luz de largura.' },
       { id: 'borda', name: 'Borda do universo observável', at: [0, 0, R], radius: 60, info: 'A luz mais antiga que dá para ver, emitida 380 mil anos depois do Big Bang. Por causa da expansão, essa borda está hoje a uns 46 bilhões de anos-luz em todas as direções. Para além dela, o universo continua, mas a luz ainda não teve tempo de chegar.' },
     ],
   }
 }
 
-// parent: para onde vai o botão "Afastar".
+// parent: para onde vai o botão "Afastar" (e a saída automática, ao passar de exitRadius).
+// arrive: onde a nave aparece ao chegar vindo do nível de dentro. speed: aceleração da nave nesse nível.
 export const LEVELS = {
-  'via-lactea': { name: 'Via Láctea', unitLy: 1000, parent: 'grupo-local', scale: 'Uma galáxia: 100 mil anos-luz de largura', build: viaLactea },
-  andromeda: { name: 'Andrômeda', unitLy: 1000, parent: 'grupo-local', scale: 'A galáxia vizinha: 220 mil anos-luz de largura', build: andromeda },
-  'grupo-local': { name: 'Grupo Local', unitLy: 10000, parent: 'virgem', scale: 'Mais de 80 galáxias em 10 milhões de anos-luz', build: grupoLocal },
-  virgem: { name: 'Aglomerado de Virgem', unitLy: 100000, parent: 'laniakea', scale: 'Mais de mil galáxias, a 54 milhões de anos-luz', build: virgem },
-  laniakea: { name: 'Superaglomerado Laniakea', unitLy: 1e6, parent: 'universo', scale: '100 mil galáxias em 520 milhões de anos-luz', build: laniakea },
-  universo: { name: 'Universo observável', unitLy: 1e8, parent: null, scale: 'A teia cósmica: 93 bilhões de anos-luz de ponta a ponta', build: universo },
+  ...NEAR_LEVELS,
+  'via-lactea': { name: 'Via Láctea', unitLy: 1000, parent: 'grupo-local', exitRadius: 230, speed: 22, arrive: { pos: [34, 22, 34], look: [26, 0.1, 0] }, scale: 'Uma galáxia: 100 mil anos-luz de largura', build: viaLactea },
+  andromeda: { name: 'Andrômeda', unitLy: 1000, parent: 'grupo-local', exitRadius: 260, speed: 28, scale: 'A galáxia vizinha: 220 mil anos-luz de largura', build: andromeda },
+  'grupo-local': { name: 'Grupo Local', unitLy: 10000, parent: 'virgem', exitRadius: 650, speed: 60, arrive: { pos: [8, 6, 14], look: [0, 0, 0] }, scale: 'Mais de 80 galáxias em 10 milhões de anos-luz', build: grupoLocal },
+  virgem: { name: 'Aglomerado de Virgem', unitLy: 100000, parent: 'laniakea', exitRadius: 950, speed: 90, arrive: { pos: [548, 46, 42], look: [540, 40, 30] }, scale: 'Mais de mil galáxias, a 54 milhões de anos-luz', build: virgem },
+  laniakea: { name: 'Superaglomerado Laniakea', unitLy: 1e6, parent: 'universo', exitRadius: 800, speed: 120, arrive: { pos: [-70, 35, 150], look: [-90, 20, 120] }, scale: '100 mil galáxias em 520 milhões de anos-luz', build: laniakea },
+  universo: { name: 'Universo observável', unitLy: 1e8, parent: null, speed: 220, arrive: { pos: [0, 40, 100], look: [0, 0, 0] }, scale: 'A teia cósmica: 93 bilhões de anos-luz de ponta a ponta', build: universo },
 }
 
-export const LEVEL_ORDER = ['via-lactea', 'grupo-local', 'virgem', 'laniakea', 'universo']
+export const LEVEL_ORDER = ['sistema-solar', 'vizinhanca', 'via-lactea', 'grupo-local', 'virgem', 'laniakea', 'universo']

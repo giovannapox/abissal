@@ -115,7 +115,7 @@ export default function World() {
   else if (screen === 'nave')
     content = (
       <Suspense fallback={<div className="cz-flight-loading">Ligando os motores…</div>}>
-        <Flight />
+        <Flight navigate={navigate} />
       </Suspense>
     )
   else content = <Body body={findBody(screen.slice(6))} navigate={navigate} />
