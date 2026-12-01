@@ -27,11 +27,13 @@ const groupOf = (b) => (b.dwarf || b.id === 'plutao' ? 'Planetas anões' : b.par
 
 // Temas especiais do Cosmos (além do sistema solar e da viagem). `art`: astro desenhado no menu.
 export const TOPICS = [
+  { to: 'nave', title: 'Pilotar a nave', sub: 'Voe entre galáxias até a teia cósmica', probe: 'galaxia' },
+  { to: 'escala', title: 'Comparar tamanhos', sub: 'Da Lua às maiores estrelas', art: 'sol' },
   { to: 'rotacao', title: 'Rotação e eixo', sub: 'Como cada planeta gira', art: 'urano' },
   { to: 'anoes', title: 'Planetas anões', sub: 'Por que Plutão mudou de categoria', art: 'plutao' },
   { to: 'fenomenos', title: 'Fenômenos da Terra', sub: 'Sol da meia-noite, eclipses, auroras', art: 'terra' },
   { to: 'extremo', title: 'Universo extremo', sub: 'Buracos negros, quasares, raios cósmicos', probe: 'buraco-negro' },
-  { to: 'ceu', title: 'O céu da sua cidade', sub: 'Poluição luminosa', probe: 'galaxia' },
+  { to: 'ceu', title: 'O céu da sua cidade', sub: 'Poluição luminosa', probe: 'nebulosa' },
 ]
 
 function Menu({ label, active, screen, items, wide }) {
@@ -160,7 +162,8 @@ export default function Nav({ screen, navigate, logKm }) {
         />
       </nav>
 
-      <div className="cz-nav-readout">
+      {/* Na nave, o painel dela já mostra a distância. */}
+      <div className="cz-nav-readout" style={screen === 'nave' ? { visibility: 'hidden' } : undefined}>
         <span className="cz-eyebrow">Distância da Terra</span>
         <motion.span className="cz-nav-distance">{distance}</motion.span>
       </div>

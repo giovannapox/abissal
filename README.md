@@ -3,7 +3,7 @@
 Uma viagem interativa por vários mundos do conhecimento. Cada tema é um capítulo, com animações, sons e coleções próprias.
 
 - **Capítulo I · Abissal**: um documentário interativo sobre o oceano e a vida marinha, com espécies desenhadas e animadas, sons reais, uma descida em escala até 10.935 m, naufrágios, comparador de tamanhos e a relação do Brasil com o mar.
-- **Capítulo II · Cosmos**: o espaço, com sistema solar animado nas posições aproximadas de hoje, uma página para cada astro (seu peso, seu pulo e sua idade lá) e uma viagem rolando a página da superfície da Terra até Andrômeda. Tem também abas de rotação e eixo, planetas anões, fenômenos da Terra (Sol da meia-noite, estações, fases da Lua, eclipses, auroras), universo extremo (buracos negros, quasares, raios cósmicos, luz Cherenkov e o CTAO no Atacama) e o céu da sua cidade com e sem poluição luminosa.
+- **Capítulo II · Cosmos**: o espaço, com sistema solar animado nas posições aproximadas de hoje, uma página para cada astro (seu peso, seu pulo e sua idade lá) e uma viagem rolando a página da superfície da Terra até Andrômeda. Tem também abas de rotação e eixo, planetas anões, fenômenos da Terra (Sol da meia-noite, estações, fases da Lua, eclipses, auroras), universo extremo (buracos negros, quasares, raios cósmicos, luz Cherenkov e o CTAO no Atacama) o céu da sua cidade com e sem poluição luminosa, uma comparação de tamanhos da Lua até VY Canis Majoris e uma nave para voar em 3D da Via Láctea até a teia cósmica.
 
 Feito com React, Vite e Framer Motion — projeto de estudo de frontend.
 
