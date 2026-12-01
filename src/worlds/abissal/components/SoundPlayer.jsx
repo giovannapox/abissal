@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { sounds, silentReason } from '../data/sounds'
-import { asset } from '../utils/asset'
+import { asset } from '../../../core/utils/asset'
 import { duckAmbient } from '../audio/ambient'
 
 const BARS = 32

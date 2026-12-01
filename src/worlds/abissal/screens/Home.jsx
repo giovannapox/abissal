@@ -5,9 +5,9 @@ import Whale from '../components/creatures/Whale'
 import Jellyfish from '../components/Jellyfish'
 import FishSchool from '../components/FishSchool'
 import Seabed from '../components/Seabed'
-import SplitText from '../components/SplitText'
-import Counter from '../components/Counter'
-import { usePointerParallax } from '../hooks/usePointer'
+import SplitText from '../../../core/components/SplitText'
+import Counter from '../../../core/components/Counter'
+import { usePointerParallax } from '../../../core/hooks/usePointer'
 
 const EASE = [0.2, 0.8, 0.2, 1]
 

@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useMotionTemplate, useMotionValue, useSpring }
 import { groupsByDepth as groups, maxDepth, depthPct, MAX_DEPTH } from '../data/animals'
 import { Creature } from '../components/creatures'
 import Seabed from '../components/Seabed'
-import SplitText from '../components/SplitText'
+import SplitText from '../../../core/components/SplitText'
 import TopicArt from '../components/TopicArt'
 import { topics } from '../data/topics'
 

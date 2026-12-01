@@ -4,12 +4,13 @@ import { findSpecies, species } from '../data/animals'
 import Album from '../components/Album'
 import { clearCollection, decodeCollection, discover, encodeCollection, useCollection } from '../data/collection'
 import { Creature } from '../components/creatures'
-import SplitText from '../components/SplitText'
+import SplitText from '../../../core/components/SplitText'
 import { renderAquariumCard } from '../utils/aquariumCard'
+import { worldUrl } from '../../../core/router'
 
 const EASE = [0.2, 0.8, 0.2, 1]
 
-const shareLink = (ids) => `${window.location.origin}${window.location.pathname}#/aquario/${encodeCollection(ids)}`
+const shareLink = (ids) => worldUrl('abissal', `aquario/${encodeCollection(ids)}`)
 
 // Posição estável de cada bicho no tanque: uma grade de 4 colunas com um leve desvio.
 function spot(i, floor) {

@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
 import StoryArt from './StoryArt'
-import Counter from './Counter'
+import Counter from '../../../core/components/Counter'
 
 /** Painel de tela cheia de um naufrágio ou mistério: ilustração e números à esquerda, história à direita. */
 export default function StoryModal({ story, onClose }) {

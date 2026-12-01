@@ -2,10 +2,10 @@ import { useEffect } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { depthPct } from '../data/animals'
 import { Creature } from '../components/creatures'
-import SplitText from '../components/SplitText'
-import Counter from '../components/Counter'
+import SplitText from '../../../core/components/SplitText'
+import Counter from '../../../core/components/Counter'
 import FactCard from '../components/FactCard'
-import { usePointerParallax } from '../hooks/usePointer'
+import { usePointerParallax } from '../../../core/hooks/usePointer'
 
 const EASE = [0.2, 0.8, 0.2, 1]
 

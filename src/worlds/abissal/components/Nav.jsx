@@ -6,6 +6,8 @@ import TopicArt from './TopicArt'
 import { topics } from '../data/topics'
 import { useCollection } from '../data/collection'
 import { useAmbient } from '../audio/ambient'
+import { travel } from '../../../core/router'
+import OdisseiaMark from '../../../core/components/OdisseiaMark'
 
 function AmbientToggle() {
   const [on, toggle] = useAmbient()
@@ -144,10 +146,20 @@ export default function Nav({ screen, navigate, depth }) {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 1, delay: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
     >
-      <button className="nav-logo" onClick={() => navigate('home')}>
-        <LogoMark />
-        <span>ABISSAL</span>
-      </button>
+      <div className="nav-start">
+        <button
+          className="nav-odisseia"
+          onClick={(e) => travel(null, { x: e.clientX, y: e.clientY })}
+          aria-label="Voltar ao mapa da Odisseia"
+          title="Voltar ao mapa da Odisseia"
+        >
+          <OdisseiaMark size={20} />
+        </button>
+        <button className="nav-logo" onClick={() => navigate('home')}>
+          <LogoMark />
+          <span>ABISSAL</span>
+        </button>
+      </div>
 
       <nav className="nav-links" aria-label="Principal">
         {[

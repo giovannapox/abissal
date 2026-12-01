@@ -1,0 +1,577 @@
+/* Portal da Odisseia: mapa noturno com a rota entre os capítulos. Isolado por data-world="odisseia" (vite.config.js). */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--od-tinta);
+  color: var(--od-pergaminho);
+  font-family: var(--od-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+::selection {
+  background: var(--od-ouro);
+  color: var(--od-tinta);
+}
+
+:focus-visible {
+  outline: 2px solid var(--od-ouro);
+  outline-offset: 4px;
+}
+
+.portal {
+  --gutter: clamp(16px, 4vw, 64px);
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 max(var(--gutter), env(safe-area-inset-right, 0px)) 28px max(var(--gutter), env(safe-area-inset-left, 0px));
+  overflow: hidden;
+}
+
+.portal-sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Brilho que toma a cor do capítulo em destaque */
+.portal-glow {
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  background: radial-gradient(45% 40% at 62% 58%, color-mix(in srgb, var(--c) 16%, transparent), transparent 70%);
+  transition: background 1.2s var(--od-ease);
+}
+
+.portal-eyebrow {
+  font: 500 11px/1 var(--od-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--od-ouro);
+}
+
+/* ---------- Topo ---------- */
+.portal-top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+  padding-top: 28px;
+}
+
+.portal-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--od-ouro);
+}
+
+.portal-wordmark {
+  display: grid;
+  line-height: 1;
+}
+
+.portal-wordmark b {
+  font: italic 500 30px/0.9 var(--od-display);
+  color: var(--od-pergaminho);
+}
+
+.portal-wordmark small {
+  font: 600 9px/1 var(--od-sans);
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+.portal-diary {
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+  font-size: 13px;
+  color: var(--od-nevoa);
+  text-align: right;
+}
+
+.portal-diary b {
+  font: 500 14px var(--od-mono);
+  color: var(--od-pergaminho);
+}
+
+/* ---------- Abertura ---------- */
+.portal-intro {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  margin-top: clamp(16px, 4vh, 48px);
+  max-width: 640px;
+}
+
+.portal-intro h1 {
+  margin: 0;
+  font: italic 500 clamp(44px, 6.4vw, 84px)/0.98 var(--od-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.portal-intro p {
+  margin: 0;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.65;
+  color: var(--od-nevoa);
+  max-width: 44ch;
+}
+
+/* ---------- Mapa + painel ---------- */
+.portal-stage {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: center;
+  gap: 24px 40px;
+  /* Em tela larga o mapa sobe por trás do título: o Capítulo II fica no alto, ao lado do texto. */
+  margin-top: clamp(-160px, -14vh, -48px);
+}
+
+.portal-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 300px);
+  min-height: 320px;
+  overflow: visible;
+}
+
+.portal-route {
+  fill: none;
+  stroke: var(--od-ouro);
+  stroke-opacity: 0.6;
+  stroke-width: 2.2;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+  animation: route-flow 2.6s linear infinite;
+}
+
+.portal-route-tail {
+  stroke-opacity: 1;
+}
+
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+/* Destinos */
+.dest {
+  cursor: pointer;
+  outline: none;
+}
+
+.dest-halo {
+  fill: var(--c);
+  opacity: 0.08;
+  transition: opacity 0.5s var(--od-ease), r 0.5s var(--od-ease);
+}
+
+.dest-orbit {
+  fill: none;
+  stroke: var(--c);
+  stroke-opacity: 0.45;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 7;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-spin 28s linear infinite;
+  transition: stroke-opacity 0.4s;
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dest-rim {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-opacity: 0.8;
+  transition: stroke-width 0.3s;
+}
+
+.dest-chapter {
+  fill: var(--c);
+  font: 500 13px var(--od-mono);
+  letter-spacing: 0.18em;
+  text-anchor: middle;
+}
+
+.dest-name {
+  fill: var(--od-pergaminho);
+  font: italic 500 32px var(--od-display);
+  text-anchor: middle;
+}
+
+.dest.is-selected .dest-halo,
+.dest:focus-visible .dest-halo {
+  opacity: 0.26;
+  r: 98px;
+}
+
+.dest.is-selected .dest-orbit,
+.dest:focus-visible .dest-orbit {
+  stroke-opacity: 0.9;
+  animation-duration: 9s;
+}
+
+.dest:focus-visible .dest-rim {
+  stroke-width: 4;
+}
+
+.dest.is-locked {
+  cursor: help;
+}
+
+.dest.is-locked .dest-name {
+  fill: var(--od-nevoa);
+}
+
+.dest.is-fog .dest-name,
+.dest.is-fog .dest-chapter {
+  fill: var(--od-tenue);
+}
+
+.dest.is-fog .dest-rim {
+  stroke-dasharray: 4 6;
+  stroke-opacity: 0.5;
+}
+
+.dest.is-denied .dest-lock {
+  animation: lock-shake 0.5s var(--od-ease);
+}
+
+@keyframes lock-shake {
+  20%,
+  60% {
+    transform: translate(var(--lx), var(--ly)) rotate(-14deg);
+  }
+  40%,
+  80% {
+    transform: translate(var(--lx), var(--ly)) rotate(14deg);
+  }
+}
+
+.dest-lock {
+  --lx: 36px;
+  --ly: -36px;
+}
+
+.dest-lock circle {
+  fill: var(--od-breu);
+  stroke: var(--c);
+  stroke-width: 1.4;
+}
+
+.dest-lock path {
+  fill: none;
+  stroke: var(--od-pergaminho);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.dest-here path {
+  fill: var(--od-ouro);
+  animation: here-bob 2.2s ease-in-out infinite;
+}
+
+.dest-here text {
+  fill: var(--od-ouro);
+  font: 500 10px var(--od-mono);
+  letter-spacing: 0.2em;
+  text-anchor: middle;
+}
+
+@keyframes here-bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.portal-traveler circle {
+  fill: var(--od-pergaminho);
+}
+
+.portal-traveler .portal-traveler-glow {
+  fill: var(--od-ouro);
+  opacity: 0.3;
+}
+
+/* Prévias animadas */
+.pv-rays {
+  opacity: 0.07;
+  animation: pv-rays 6s ease-in-out infinite alternate;
+}
+
+@keyframes pv-rays {
+  to {
+    opacity: 0.16;
+  }
+}
+
+.pv-swim {
+  animation: pv-swim 8s linear infinite;
+}
+
+.pv-swim-slow {
+  animation-duration: 13s;
+  animation-direction: reverse;
+}
+
+@keyframes pv-swim {
+  from {
+    transform: translateX(-90px);
+  }
+  to {
+    transform: translateX(90px);
+  }
+}
+
+.pv-jelly {
+  animation: pv-jelly 4s ease-in-out infinite;
+}
+
+@keyframes pv-jelly {
+  50% {
+    transform: translate(14px, -6px);
+  }
+}
+
+.pv-bubble {
+  fill: none;
+  stroke: #bfefff;
+  stroke-opacity: 0.7;
+  animation: pv-bubble 3.6s ease-in infinite;
+}
+
+@keyframes pv-bubble {
+  from {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-80px);
+    opacity: 0;
+  }
+}
+
+.pv-twinkle {
+  animation: pv-twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes pv-twinkle {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.pv-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-spin 7s linear infinite;
+}
+
+.pv-fog {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-spin 16s linear infinite;
+}
+
+.pv-question {
+  fill: var(--od-tenue);
+  font: italic 500 40px var(--od-display);
+  text-anchor: middle;
+}
+
+/* Painel do capítulo */
+.portal-panel {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 26px 24px;
+  border: 1px solid color-mix(in srgb, var(--c) 32%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 12%, rgba(20, 24, 38, 0.85)), rgba(12, 14, 22, 0.85) 80%);
+  backdrop-filter: blur(10px);
+}
+
+.portal-panel .portal-eyebrow {
+  color: var(--c);
+}
+
+.portal-panel h2 {
+  margin: 0;
+  font: italic 500 52px/0.95 var(--od-display);
+}
+
+.portal-panel p {
+  margin: 0;
+  color: var(--od-nevoa);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.portal-panel ul {
+  margin: 0;
+  padding: 14px 0 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--od-linha);
+  font-size: 14px;
+}
+
+.portal-panel li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.portal-panel li::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c);
+  transform: translateY(-1px);
+}
+
+.portal-panel.is-locked li::before {
+  background: transparent;
+  border: 1px solid var(--c);
+}
+
+.portal-panel .portal-progress {
+  font: 400 12px/1.5 var(--od-mono);
+  color: var(--od-tenue);
+}
+
+.portal-progress b {
+  color: var(--c);
+  font-weight: 500;
+}
+
+.portal-go {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: var(--c);
+  color: var(--od-tinta);
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 60%, transparent);
+  transition: transform 0.3s var(--od-ease), box-shadow 0.4s var(--od-ease);
+}
+
+.portal-go span {
+  transition: transform 0.3s var(--od-ease);
+}
+
+.portal-go:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px -8px color-mix(in srgb, var(--c) 70%, transparent);
+}
+
+.portal-go:hover span {
+  transform: translateX(4px);
+}
+
+.portal-go:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.portal-soon {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 11px 18px;
+  border: 1px dashed color-mix(in srgb, var(--c) 50%, transparent);
+  border-radius: 999px;
+  font: 400 12px/1 var(--od-mono);
+  letter-spacing: 0.08em;
+  color: var(--od-nevoa);
+}
+
+.portal-hint {
+  position: relative;
+  margin: 8px 0 0;
+  text-align: center;
+  font: 400 11px/1.5 var(--od-mono);
+  letter-spacing: 0.1em;
+  color: var(--od-tenue);
+}
+
+@media (max-width: 1000px) {
+  .portal-stage {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 12px;
+  }
+
+  .portal-panel {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 720px) {
+  .portal-diary {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .portal-map svg {
+    max-height: none;
+  }
+
+  .portal-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-route,
+  .dest-orbit,
+  .dest-here path,
+  .pv-rays,
+  .pv-swim,
+  .pv-jelly,
+  .pv-bubble,
+  .pv-twinkle,
+  .pv-orbit,
+  .pv-fog {
+    animation: none;
+  }
+}

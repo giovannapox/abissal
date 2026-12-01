@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { photos } from '../data/photos'
-import { asset } from '../utils/asset'
+import { asset } from '../../../core/utils/asset'
 
 const EASE = [0.2, 0.8, 0.2, 1]
 
